@@ -643,11 +643,6 @@
       .avatar-medal{ display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; border:3px solid #c9971c; box-shadow:0 2px 6px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.35); font-size:1.3rem; line-height:1; flex:none; }
       .avatar-medal.sm{ width:30px; height:30px; font-size:1rem; border-width:2px; }
       .avatar-medal.big{ width:84px; height:84px; font-size:2.6rem; border-width:4px; }
-      /* --- Màn hình đối đầu --- */
-      .versus-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--card); border:2px solid var(--line); border-radius:12px; padding:6px 12px; margin-top:8px; box-shadow:var(--shadow); }
-      .vs-side{ display:flex; align-items:center; gap:8px; min-width:0; font-size:.95rem; }
-      .vs-side b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .vs-x{ font-family:"Baloo 2",sans-serif; font-weight:800; color:var(--accent); font-size:1.05rem; flex:none; }
       /* --- Nhắn nhanh trong ván online --- */
       .chatbar{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:10px; background:var(--card); border:2px dashed var(--accent); border-radius:12px; padding:8px 10px; }
       .chatbar-label{ font-weight:700; font-size:.9rem; }
@@ -726,7 +721,6 @@
       .bear-face{ font-size:2.1rem; }
       .bear-say{ padding:6px 11px; font-size:.92rem; min-height:38px; }
       .statusbar{ padding:6px 11px; margin-bottom:6px; }
-      .versus-bar{ margin-top:6px; padding:4px 11px; }
       .captured{ font-size:.98rem; min-height:1.3em; line-height:1.3; margin:1px 0; }
       .toolbar{ margin:6px 0; gap:6px; }
       .toolbtn{ min-height:40px; padding:7px 11px; font-size:.92rem; }
@@ -859,6 +853,88 @@
         #scr-mode .diffgrid .modebtn{ min-height:56px; }
         #scr-mode .timebtn{ min-height:42px; }
         #scr-mode .panel{ padding:8px 11px 10px; }
+      }
+
+      /* ===== V42: MÀN CHƠI GỌN — bàn cờ chính giữa, thanh trên 1 hàng, nút dưới nhỏ =====
+         Bàn vua/tướng/caro luôn căn giữa theo chiều ngang, to nhất có thể theo
+         cả chiều rộng lẫn chiều cao màn hình; nền chiến trường làm tối + mờ
+         riêng ở màn chơi để không tranh/che bàn cờ. */
+      body[data-screen="scr-game"] .wrap{ max-width:780px; padding:8px 10px max(10px, env(safe-area-inset-bottom, 0px)); }
+      body[data-screen="scr-game"] .bgfx-img{ filter:brightness(.5) saturate(.8) blur(2px); }
+      body[data-screen="scr-game"] .bgfx-shade{ background:linear-gradient(180deg, rgba(10,5,2,.62), rgba(10,5,2,.78)); }
+      #scr-game{ --bw:min(100%, 540px, calc(100dvh - 172px)); }
+      #scr-game:has(#clock-bar[style*="flex"]){ --bw:min(100%, 540px, calc(100dvh - 212px)); }
+      /* Thanh trên: đúng 1 hàng — quay lại · tên trò · lượt đi · tiếng */
+      #scr-game .game-top{ display:flex; align-items:center; gap:6px; width:var(--bw); margin:0 auto; }
+      #scr-game .game-top .backbtn{ flex:none; min-width:38px; min-height:38px; padding:4px 10px; border-radius:10px; font-size:.95rem; }
+      #scr-game .game-top h2{ flex:none; margin:0; font-size:1.05rem; white-space:nowrap; color:#ffe9c4; text-shadow:0 2px 8px rgba(0,0,0,.85); }
+      #scr-game .game-status-pill{
+        flex:1; min-width:0; display:flex; align-items:center; gap:6px;
+        background:var(--card); border:2px solid var(--line); border-radius:999px;
+        padding:5px 12px; font-weight:700; font-size:.88rem; line-height:1.25;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      }
+      #scr-game .game-status-pill .st{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+      #scr-game .game-status-pill .small{ flex:none; font-size:.78rem; }
+      #scr-game .game-status-pill .small:empty{ display:none; }
+      #scr-game #btn-sound{ flex:none; min-width:38px; min-height:38px; padding:4px 8px; border-radius:10px; font-size:1rem; }
+      /* Hàng phụ mảnh: chỉ đồng hồ khi tính giờ */
+      #scr-game .game-meta{ display:flex; gap:6px; width:var(--bw); margin:6px auto 0; }
+      #scr-game .game-meta:not(:has(> [style*="flex"])){ display:none; }
+      #scr-game .clockbar{ flex:1; min-width:0; margin:0; gap:6px; }
+      #scr-game .clock{ height:34px; padding:3px 10px; border-radius:10px; }
+      #scr-game .clock .cname{ font-size:.8rem; }
+      #scr-game .clock .ctime{ font-size:1.05rem; min-width:5ch; }
+      /* Lời gấu: 1 dòng mảnh, chỉ để gợi ý/khen — không chiếm diện tích */
+      #scr-game .bear-row{ width:var(--bw); margin:6px auto 0; gap:6px; align-items:center; }
+      #scr-game .bear-face{ font-size:1.15rem; }
+      #scr-game .bear-say{ padding:4px 10px; font-size:.84rem; line-height:1.35; min-height:0; border-radius:10px; box-shadow:none; }
+      /* Quân đã ăn: trống thì biến mất hẳn */
+      #scr-game .captured{ width:var(--bw); margin:2px auto; font-size:.85rem; min-height:0; line-height:1.3; }
+      #scr-game .captured:empty{ display:none; }
+      /* Bàn cờ: chính giữa màn hình, nền đặc + viền + bóng rõ ràng */
+      #scr-game .board-stage{ display:flex; justify-content:center; margin-top:6px; }
+      #scr-game #board-holder{ width:100%; display:flex; justify-content:center; }
+      #scr-game .boardwrap, #scr-game .xqwrap, #scr-game .carowrap{ width:100%; display:flex; justify-content:center; }
+      #scr-game .chessboard{
+        width:var(--bw); min-width:0; margin:0 auto;
+        border:5px solid #6e4517; border-radius:10px;
+        box-shadow:0 14px 38px rgba(0,0,0,.55), 0 0 0 2px rgba(255,205,120,.35);
+      }
+      #scr-game .caroboard{
+        width:var(--bw); min-width:0; margin:0 auto;
+        border:4px solid #6e4517; border-radius:8px;
+        box-shadow:0 14px 38px rgba(0,0,0,.55), 0 0 0 2px rgba(255,205,120,.35);
+      }
+      #scr-game .xqboard{
+        width:min(100%, 500px, calc((100dvh - 172px) * .9)); min-width:0; margin:0 auto;
+        border:4px solid #6e4517; border-radius:8px;
+        box-shadow:0 14px 38px rgba(0,0,0,.55), 0 0 0 2px rgba(255,205,120,.35);
+      }
+      #scr-game:has(#clock-bar[style*=\"flex\"]) .xqboard{ width:min(100%, 500px, calc((100dvh - 212px) * .9)); }
+      /* Nút dưới: nhỏ gọn, căn giữa theo bề ngang bàn cờ, tối đa 2 hàng */
+      #scr-game .toolbar{ width:var(--bw); margin:7px auto 0; gap:6px; justify-content:center; }
+      #scr-game .toolbtn{ flex:1 1 29%; min-height:38px; padding:6px 8px; font-size:.86rem; border-radius:10px; white-space:nowrap; }
+      #scr-game .replaybar{ width:var(--bw); margin:7px auto 0; padding:6px; gap:6px; border-radius:10px; }
+      #scr-game .replaybar .toolbtn{ flex:1 1 auto; }
+      #scr-game .rp-note{ width:var(--bw); margin:6px auto 0; padding:5px 10px; font-size:.86rem; }
+      #scr-game .banner{ width:var(--bw); margin:7px auto 0; padding:9px 12px; font-size:1.15rem; border-radius:12px; }
+      #scr-game .chatbar{ width:var(--bw); margin:7px auto 0; padding:5px 8px; gap:5px; border-radius:10px; justify-content:center; }
+      #scr-game .chatbtn{ padding:5px 10px; font-size:.82rem; min-height:34px; }
+      #scr-game #game-help{ width:var(--bw); margin:5px auto 0; text-align:center; font-size:.8rem; line-height:1.4; }
+      #scr-game #game-help:empty{ display:none; }
+      @media (max-width:520px){
+        #scr-game .game-top h2{ font-size:.98rem; }
+        #scr-game .game-status-pill{ font-size:.82rem; padding:5px 9px; }
+        #scr-game .clock .cname{ display:none; }
+        #scr-game .clock{ justify-content:center; }
+        #scr-game .toolbtn{ font-size:.82rem; padding:6px 5px; }
+      }
+      /* Màn hình thấp / nằm ngang: bỏ hàng phụ, dành chỗ cho bàn cờ */
+      @media (max-height:520px){
+        #scr-game{ --bw:min(100%, 540px, calc(100dvh - 128px)); }
+        #scr-game .bear-row{ display:none !important; }
+        #scr-game .xqboard{ width:min(100%, 500px, calc((100dvh - 128px) * .9)); }
       }
     </style>
   </head>
@@ -1017,22 +1093,21 @@
 
       <!-- ============ GAME SCREEN ============ -->
       <section id="scr-game" class="screen">
-        <div class="topbar">
-          <button class="backbtn" id="btn-leave-game">⬅</button>
+        <div class="game-top">
+          <button class="backbtn" id="btn-leave-game" aria-label="Quay lại">⬅</button>
           <h2 id="game-title">Cờ Vua</h2>
+          <div class="game-status-pill"><span class="st" id="game-status">Lượt của bạn</span><span class="small" id="game-sub"></span></div>
+          <button class="toolbtn" id="btn-sound" aria-label="Bật / tắt tiếng">🔊</button>
+        </div>
+        <div class="game-meta">
+          <div class="clockbar" id="clock-bar" style="display:none">
+            <div class="clock" id="clock-top"><span class="cname" id="clock-top-name">Đối thủ</span><span class="ctime" id="clock-top-time">--:--</span></div>
+            <div class="clock" id="clock-bottom"><span class="cname" id="clock-bottom-name">Bạn</span><span class="ctime" id="clock-bottom-time">--:--</span></div>
+          </div>
         </div>
         <div class="bear-row">
           <div class="bear-face">🐻</div>
-          <div class="bear-say" id="bear-say">Gấu đây! Đại Tướng cứ từ từ nghĩ nước đi hay nhé. 🐾</div>
-        </div>
-        <div class="statusbar">
-          <span class="st" id="game-status">Lượt của bạn</span>
-          <span class="small" id="game-sub"></span>
-        </div>
-        <div class="versus-bar" id="versus-bar" style="display:none"></div>
-        <div class="clockbar" id="clock-bar" style="display:none">
-          <div class="clock" id="clock-top"><span class="cname" id="clock-top-name">Đối thủ</span><span class="ctime" id="clock-top-time">--:--</span></div>
-          <div class="clock" id="clock-bottom"><span class="cname" id="clock-bottom-name">Bạn</span><span class="ctime" id="clock-bottom-time">--:--</span></div>
+          <div class="bear-say" id="bear-say">Đại Tướng cứ từ từ nghĩ nước đi hay nhé. 🐾</div>
         </div>
         <div class="captured" id="cap-top"></div>
         <div class="board-stage">
@@ -1043,26 +1118,25 @@
         <div class="captured" id="cap-bottom"></div>
         <div class="banner" id="game-banner"></div>
         <div class="replaybar" id="replay-bar">
-          <button class="toolbtn" id="rp-first">⏮ Đầu ván</button>
-          <button class="toolbtn" id="rp-prev">◀ Nước trước</button>
+          <button class="toolbtn" id="rp-first">⏮ Đầu</button>
+          <button class="toolbtn" id="rp-prev">◀ Trước</button>
           <span class="rp-info" id="rp-info">Nước 0/0</span>
-          <button class="toolbtn" id="rp-next">Nước sau ▶</button>
-          <button class="toolbtn" id="rp-last">Cuối ván ⏭</button>
-          <button class="toolbtn" id="rp-exit">✖️ Thoát xem lại</button>
+          <button class="toolbtn" id="rp-next">Sau ▶</button>
+          <button class="toolbtn" id="rp-last">Cuối ⏭</button>
+          <button class="toolbtn" id="rp-exit">✖️ Thoát</button>
         </div>
         <p class="rp-note" id="rp-note"></p>
         <div class="toolbar">
           <button class="toolbtn" id="btn-restart">🔄 Ván mới</button>
           <button class="toolbtn" id="btn-resign" style="display:none">🏳️ Đầu hàng</button>
           <button class="toolbtn" id="btn-undo" style="display:none">↩️ Đi lại</button>
-          <button class="toolbtn" id="btn-hint" style="display:none">🗺️ Gợi ý nước đi</button>
-          <button class="toolbtn" id="btn-replay" style="display:none">📜 Xem lại ván</button>
-          <button class="toolbtn" id="btn-solution" style="display:none">📜 Xem đáp án</button>
+          <button class="toolbtn" id="btn-hint" style="display:none">🗺️ Gợi ý</button>
+          <button class="toolbtn" id="btn-replay" style="display:none">📜 Xem lại</button>
+          <button class="toolbtn" id="btn-solution" style="display:none">📜 Đáp án</button>
           <button class="toolbtn" id="btn-flip" style="display:none">🔃 Xoay bàn</button>
-          <button class="toolbtn" id="btn-sound">🔊 Tắt tiếng</button>
         </div>
         <div class="chatbar" id="chat-bar" style="display:none">
-          <span class="chatbar-label">💬 Nhắn nhanh:</span>
+          <span class="chatbar-label">💬</span>
           <span id="chat-btns"></span>
         </div>
         <p class="small" id="game-help"></p>
@@ -2873,10 +2947,6 @@ function startSession(game, mode, role, roomData){
   else if (game === "caro") caroNewSession(mode, role);
   show("scr-game");
   renderGame();
-  if (mode === "ai"){
-    const lv = AI_LEVELS[App.difficulty] || AI_LEVELS.official;
-    $("game-help").textContent += " Độ khó máy: " + lv.name + " (" + lv.sub + ").";
-  }
   if (mode === "online") onlineListenState();
   maybeAIMove();
 }
@@ -2944,7 +3014,7 @@ function chessNewSession(mode, role){
     mySide: mode === "ai" ? "w" : mode === "online" ? (role === "host" ? "w" : "b") : null,
     history: [], onlineV: 1, peerJoined: mode !== "online"
   };
-  $("game-help").textContent = "Chạm vào quân của mình, rồi chạm vào ô sáng để đi. Phong cấp: tốt tới hàng cuối tự thành Hậu. Nhập thành: đi vua sang 2 ô như luật thường.";
+  $("game-help").textContent = "";
 }
 function chessCanMove(){
   if (!S || S.st.over) return false;
@@ -2999,7 +3069,7 @@ function renderChess(){
   }
 
   // trạng thái
-  const turnName = st.turn === "w" ? "Trắng ⚪" : "Đen ⚫";
+  const turnName = st.turn === "w" ? "Trắng" : "Đen";
   if (st.over){
     if (st.winner === "draw") setStatus("🤝 Hòa rồi! Hai bên đều giỏi.");
     else {
@@ -3082,7 +3152,7 @@ function xqNewSession(mode, role){
     mySide: mode === "ai" ? "r" : mode === "online" ? (role === "host" ? "r" : "b") : null,
     history: [], onlineV: 1, peerJoined: mode !== "online"
   };
-  $("game-help").textContent = "Bên Đỏ 🔴 đi trước. Chạm vào quân của mình rồi chạm ô sáng để đi. Hết nước đi hoặc mất Tướng là thua nhé.";
+  $("game-help").textContent = "";
 }
 function xqCanMove(){
   if (!S || S.st.over) return false;
@@ -3134,7 +3204,7 @@ function renderXiangqi(){
   $("cap-top").innerHTML = capBy(opp2(bottomColor)) ? "Đã ăn: " + capBy(opp2(bottomColor)) : "";
   $("cap-bottom").innerHTML = capBy(bottomColor) ? "Đã ăn: " + capBy(bottomColor) : "";
 
-  const turnName = st.turn === "r" ? "Đỏ 🔴" : "Đen ⚫";
+  const turnName = st.turn === "r" ? "Đỏ" : "Đen";
   if (st.over){
     const wName = st.winner === "r" ? "Đỏ 🔴" : "Đen ⚫";
     const byTimeX = st.winReason === "time";
@@ -3238,7 +3308,7 @@ function caroNewSession(mode, role){
     mySide: mode === "ai" ? "X" : mode === "online" ? (role === "host" ? "X" : "O") : null,
     history: [], onlineV: 1, peerJoined: mode !== "online"
   };
-  $("game-help").textContent = "Quân ❌ đi trước. Chạm vào một ô trống để đặt quân. Xếp được 5 quân liền nhau (ngang, dọc hoặc chéo) là thắng!";
+  $("game-help").textContent = "";
 }
 function caroCanMove(){
   if (!S || S.st.over) return false;
@@ -3280,7 +3350,7 @@ function renderCaro(){
     let mine = true;
     if (App.mode === "ai") mine = st.turn === "X";
     if (App.mode === "online") mine = st.turn === S.mySide;
-    let txt = turnText(mine, "bạn (quân " + tName + ")", "đối thủ (quân " + tName + ")");
+    let txt = turnText(mine, "bạn (" + tName + ")", "đối thủ (" + tName + ")");
     if (App.mode === "online" && !S.peerJoined) txt = "⏳ Đang chờ bạn vào phòng… (mã phòng: " + (App.roomCode || "") + ")";
     setStatus(txt, App.mode === "online" ? "Phòng " + App.roomCode : "");
   }
@@ -3643,7 +3713,7 @@ function applyPieceStyle(){ Prog.piece = "classic"; document.body.dataset.piece 
 function applySound(){
   window.__soundOn = Prog.soundOn !== false;
   const bh = $("btn-sound-home"); if (bh) bh.textContent = window.__soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
-  const bg = $("btn-sound"); if (bg) bg.textContent = window.__soundOn ? "🔊 Tắt tiếng" : "🔇 Bật tiếng";
+  const bg = $("btn-sound"); if (bg){ bg.textContent = window.__soundOn ? "🔊" : "🔇"; bg.title = window.__soundOn ? "Tắt tiếng" : "Bật tiếng"; }
 }
 function toggleSound(){
   Prog.soundOn = !(Prog.soundOn !== false);
@@ -4106,7 +4176,7 @@ function postStartUI(){
   const rb = $("btn-resign");
   if (rb) rb.style.display = (S.kind === "chess" || S.kind === "xiangqi" || S.kind === "caro") ? "inline-block" : "none";
   $("btn-replay").style.display = "inline-block";
-  $("btn-undo").textContent = App.mode === "ai" ? "↩️ Xin đi lại" : "↩️ Đi lại";
+  $("btn-undo").textContent = "↩️ Đi lại";
   $("replay-bar").classList.remove("on");
   applySound();
 }
@@ -4114,8 +4184,8 @@ const _startSession = startSession;
 startSession = function(game, mode, role, roomData){
   _startSession(game, mode, role, roomData);
   postStartUI();
-  setBear(mode === "ai" ? "Đấu với máy cấp " + (AI_LEVELS[App.difficulty] || AI_LEVELS.official).name + " nhé. Sai thì bấm Xin đi lại, bí thì bấm Gợi ý — đừng sợ! 🐾"
-    : "Chơi online cùng bạn nhé. Chúc Đại Tướng chơi vui! 🐾");
+  setBear(mode === "ai" ? "Đấu máy cấp " + (AI_LEVELS[App.difficulty] || AI_LEVELS.official).name + " — bí thì bấm Gợi ý nhé! 🐾"
+    : "Chơi online cùng bạn nhé! 🐾");
 };
 const _loadPuzzle = loadPuzzle;
 loadPuzzle = function(i){ _loadPuzzle(i); postStartUI(); setBear("Câu đố chiếu hết trong 1 nước. Bí quá thì bấm 🗺️ Gợi ý nhé Bul! 🐻"); };
@@ -5132,7 +5202,6 @@ function setupOnlineExtras(){
     const ps = snap.val() || {};
     const peer = ps[App.role === "host" ? "guest" : "host"];
     if (peer && S){ S.peerUid = peer.uid || null; S.peerName = peer.name || null; S.peerAvatar = peer.avatar || null; }
-    updateVersus();
   });
   chatRef = Online.ref.child("chat");
   try{ chatRef.off(); }catch(e){}
@@ -5151,7 +5220,6 @@ startSession = function(game, mode, role, roomData){
   if (mode === "online") setupOnlineExtras();
   else if (bar) bar.style.display = "none";
   const b = $("chat-bubble"); if (b) b.classList.remove("on");
-  updateVersus();
 };
 $("btn-leave-game").addEventListener("click", () => {
   if (chatRef){ try{ chatRef.off(); }catch(e){} chatRef = null; }
@@ -5167,26 +5235,6 @@ $("btn-leave-game").addEventListener("click", () => {
   });
 })();
 
-/* ---------- Màn hình đối đầu: avatar + tên hai bên ---------- */
-function updateVersus(){
-  const bar = $("versus-bar"); if (!bar) return;
-  if (!S || !S.kind || S.kind === "puzzle"){ bar.style.display = "none"; return; }
-  bar.style.display = "flex";
-  const meA = avatarMedalHTML(Prog.avatar || "alexander", "sm");
-  const meN = Player ? Player.name : "Đại Tướng";
-  let oppA = '<span class="avatar-medal sm" style="background:radial-gradient(circle at 35% 30%, #cfd8dc, #546e7a)">🤖</span>', oppN = "Máy";
-  if (App.mode === "ai"){
-    const lv = AI_LEVELS[App.difficulty] || AI_LEVELS.official;
-    oppN = "Máy " + lv.name;
-  } else if (App.mode === "online"){
-    oppN = S.peerName || "Đối thủ online";
-    oppA = S.peerAvatar ? avatarMedalHTML(S.peerAvatar, "sm")
-      : '<span class="avatar-medal sm" style="background:radial-gradient(circle at 35% 30%, #b2dfdb, #00695c)">🚩</span>';
-  }
-  bar.innerHTML = '<span class="vs-side">' + meA + "<b>" + escHtml(meN) + '</b></span><span class="vs-x">VS</span><span class="vs-side">' + oppA + "<b>" + escHtml(oppN) + "</b></span>";
-}
-const _renderGameFX = renderGame;
-renderGame = function(){ _renderGameFX(); updateVersus(); };
 
 /* ---------- Khởi tạo: vẽ lại thanh người chơi ---------- */
 applyPlayerUI();
