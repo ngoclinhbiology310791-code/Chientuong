@@ -1,7 +1,7 @@
 /* Chiến Tướng Đại Quân — Service Worker
    Chỉ lưu vỏ app (cùng nguồn gốc) để mở offline.
    Tuyệt đối KHÔNG lưu các gọi mạng Firebase / Google — chơi online luôn đi qua mạng thật. */
-var CACHE_NAME = "chien-tuong-dai-quan-v6";
+var CACHE_NAME = "chien-tuong-dai-quan-v7";
 var APP_SHELL = [
   "./",
   "./index.html",

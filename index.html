@@ -656,14 +656,6 @@
       .chat-bubble{ position:absolute; top:10px; left:50%; transform:translate(-50%,-8px); max-width:88%; background:#fff8e1; color:#4a3200; border:2px solid #c9971c; border-radius:14px; padding:8px 14px; font-size:.95rem; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:6; text-align:center; }
       .chat-bubble.on{ opacity:1; transform:translate(-50%,0); }
       .chat-bubble.peer{ background:#e8f5e9; border-color:#2e7d32; color:#123c16; }
-      /* --- Bản đồ chinh phạt --- */
-      .map-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:10px; }
-      .city-tile{ border-radius:14px; padding:12px 10px; text-align:center; border:2px solid var(--line); background:linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--card)), var(--card)); box-shadow:var(--shadow); }
-      .city-tile .cic{ font-size:1.7rem; line-height:1.1; }
-      .city-tile .cnm{ font-family:"Baloo 2",sans-serif; font-weight:800; margin-top:4px; }
-      .city-tile .cown{ font-size:.85rem; font-weight:700; margin-top:4px; display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; }
-      .city-tile.free{ opacity:.75; border-style:dashed; box-shadow:none; }
-      .city-tile.mine{ border-color:#c9971c; box-shadow:0 0 0 3px rgba(201,151,28,.3), var(--shadow); }
       /* --- Bảng xếp hạng: avatar --- */
       .rankava{ display:inline-flex; vertical-align:middle; margin-right:2px; }
 
@@ -759,6 +751,115 @@
       .rp-note.good{ border-color:var(--good); color:var(--good); }
       .rankstats{ flex-basis:100%; font-size:.86rem; color:#e6cfa2; }
       .rankstats b{ color:#ffdf9e; }
+
+      /* ===== V41: MÀN CHỌN KIỂU CHƠI GỌN 1 MÀN HÌNH ĐIỆN THOẠI =====
+         Bỏ đoạn giải thích dài; giờ = 1 hàng 4 nút nhỏ; độ khó = lưới 2x2 ô nhỏ;
+         hai nút kiểu chơi nằm cạnh nhau. Toàn bộ vừa 1 màn, không phải kéo. */
+      body[data-screen="scr-mode"] .wrap{ padding:10px 12px 16px; }
+      #scr-mode .topbar{ margin-bottom:8px; }
+      #scr-mode .topbar h2{ font-size:1.22rem; }
+      #scr-mode .backbtn{ min-width:42px; min-height:42px; padding:6px 12px; }
+      #scr-mode .modes-top{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:0; }
+      #scr-mode .modes-top .modebtn{
+        flex-direction:column; align-items:center; justify-content:center; text-align:center;
+        gap:2px; min-height:84px; padding:8px 8px;
+      }
+      #scr-mode .modes-top .ic{ font-size:1.55rem; line-height:1.1; }
+      #scr-mode .modes-top .nm{ font-size:1.02rem; }
+      #scr-mode .modes-top .ds{ display:block; font-size:.76rem; line-height:1.3; }
+      #scr-mode .panel{ padding:10px 12px 12px; margin-top:8px; border-radius:14px; }
+      #scr-mode .panel h3{
+        display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+        margin:0 0 8px; font-size:1.02rem;
+      }
+      #scr-mode .panel-hint{ font-size:.76rem; font-weight:600; color:var(--ink2); white-space:nowrap; }
+      /* Giờ: một hàng duy nhất, 4 nút nhỏ */
+      #scr-mode .timegrid{ grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:0; }
+      #scr-mode .timebtn{
+        min-height:46px; padding:8px 2px; border-radius:10px;
+        font-size:.94rem; white-space:nowrap;
+      }
+      /* Độ khó: lưới 2x2 ô nhỏ gọn */
+      #scr-mode .diffgrid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:0; }
+      #scr-mode .diffgrid .modebtn{ min-height:64px; padding:8px 11px; gap:9px; border-radius:12px; }
+      #scr-mode .diffgrid .ic{ font-size:1.5rem; line-height:1; flex:none; }
+      #scr-mode .diffgrid .nm{ font-size:1rem; }
+      #scr-mode .diffgrid .ds{ display:block; font-size:.76rem; line-height:1.3; }
+      /* Phòng online cũng gọn theo */
+      #scr-mode #online-panel .note{ margin:0 0 8px; font-size:.9rem; line-height:1.45; }
+      #scr-mode #online-panel hr{ margin:10px 0 !important; }
+      #scr-mode #online-panel .roomcode{ font-size:1.8rem; padding:5px 8px 5px 16px; }
+      #scr-mode #online-panel .mt{ margin-top:8px; }
+      @media (max-width:480px){
+        #scr-mode .timebtn{ font-size:.86rem; }
+        #scr-mode .diffgrid .modebtn{ padding:8px 9px; gap:7px; }
+        #scr-mode .diffgrid .nm{ font-size:.96rem; }
+        #scr-mode .diffgrid .ds{ font-size:.73rem; }
+        #scr-mode .modes-top .ds{ font-size:.73rem; }
+      }
+      /* Bỏ bản đồ chinh phạt: thẻ Khám Phá còn lại trải hết hàng cho cân */
+      #scr-home .gamegrid > .strip-card:last-child{ grid-column:span 6; }
+      /* ===== V41b: KHÁM PHÁ — lưới bài gọn theo nhóm, tìm bài, mục lục, chữ to/nhỏ ===== */
+      body[data-screen="scr-explore"] .wrap, body[data-screen="scr-explore-detail"] .wrap{ padding:10px 12px 20px; }
+      #scr-explore .topbar, #scr-explore-detail .topbar{ margin-bottom:8px; }
+      #scr-explore .bubble{ margin:0; padding:9px 13px; font-size:.94rem; }
+      .exp-search{ margin-top:10px; }
+      .exp-search input{
+        width:100%; padding:9px 13px; border:2px solid var(--line); border-radius:12px;
+        background:var(--card); color:var(--ink); font:inherit; font-size:1rem;
+      }
+      .exp-group{ margin:12px 2px 6px; font-size:1.02rem; color:#ffe9c4; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+      .exp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      @media (min-width:720px){ .exp-grid{ grid-template-columns:repeat(3, 1fr); } }
+      .exp-tile{
+        display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left;
+        background:var(--card); border:2px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+        padding:9px 11px; cursor:pointer; color:var(--ink); font-family:inherit; min-height:0;
+      }
+      .exp-tile:active{ transform:scale(.98); }
+      .exp-tile .ic{ font-size:1.3rem; line-height:1.1; }
+      .exp-tile .nm{ font-family:"Baloo 2",sans-serif; font-weight:700; font-size:.96rem; line-height:1.22; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .exp-tile .ds{ color:var(--ink2); font-size:.76rem; line-height:1.32; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .exp-tile .meta{ margin-top:auto; padding-top:5px; font-size:.74rem; font-weight:700; color:var(--accent); }
+      .exp-tile .meta .read-mark{ color:var(--good); }
+      .exp-empty{ display:none; text-align:center; color:#ffe9c4; font-weight:600; margin:22px 0; }
+      .exp-tools{ display:flex; align-items:center; gap:6px; margin:2px 0 8px; }
+      .exp-tools .lbl{ font-size:.85rem; font-weight:700; color:#ffe9c4; text-shadow:0 2px 8px rgba(0,0,0,.8); margin-right:auto; }
+      .exp-fontbtn{
+        background:var(--card); border:2px solid var(--line); color:var(--ink); border-radius:10px;
+        min-width:44px; min-height:40px; padding:6px 10px; font-weight:800; cursor:pointer; font-family:inherit;
+      }
+      .exp-fontbtn.sel{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, var(--card)); }
+      .exp-toc-wrap{ margin:0 0 4px; }
+      .exp-toc-wrap summary{
+        display:inline-block; background:rgba(22,13,8,.88); border:1.5px solid rgba(255,184,77,.5);
+        color:#fdf3df; border-radius:999px; padding:8px 14px; font-size:.85rem; font-weight:700;
+        cursor:pointer; list-style:none;
+      }
+      .exp-toc-wrap summary::-webkit-details-marker{ display:none; }
+      .exp-toc{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }
+      .exp-toc button{
+        background:rgba(22,13,8,.88); border:1.5px solid rgba(255,184,77,.5); color:#fdf3df;
+        border-radius:999px; padding:6px 12px; font-size:.82rem; font-weight:600; cursor:pointer;
+        font-family:inherit; min-height:36px;
+      }
+      .explore-body.fs-small{ font-size:.92rem; }
+      .explore-body.fs-big{ font-size:1.13rem; line-height:1.75; }
+      #scr-explore-detail .exp-item{ scroll-margin-top:12px; }
+      .exp-nav{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
+      .exp-nav button{
+        background:var(--card); border:2px solid var(--line); color:var(--ink); border-radius:12px;
+        padding:11px 12px; font-weight:700; cursor:pointer; font-family:"Baloo 2",sans-serif;
+        font-size:.95rem; line-height:1.3; min-height:52px;
+      }
+      .exp-nav .next{ border-color:var(--accent); }
+      @media (max-height:700px){
+        #scr-mode .modes-top .modebtn{ min-height:72px; }
+        #scr-mode .modes-top .ic{ font-size:1.3rem; }
+        #scr-mode .diffgrid .modebtn{ min-height:56px; }
+        #scr-mode .timebtn{ min-height:42px; }
+        #scr-mode .panel{ padding:8px 11px 10px; }
+      }
     </style>
   </head>
   <body data-screen="scr-home">
@@ -826,15 +927,11 @@
           </button>
           <button class="gamecard wide strip-card" data-goto="scr-rank" id="rank-card">
             <div class="ic">🏅</div><div><div class="nm">Bảng Xếp Hạng Gia Đình</div>
-            <div class="ds">Cả nhà chung một bảng: ván thắng · chuỗi thắng · thành đã chiếm</div></div>
+            <div class="ds">Cả nhà chung một bảng: ván thắng · chuỗi thắng</div></div>
           </button>
           <button class="gamecard wide strip-card" data-goto="scr-explore">
             <div class="ic">🧭</div><div><div class="nm">Khám Phá</div>
-            <div class="ds">Giới thiệu cờ vua · cờ tướng · 10 đất nước mạnh nhất</div></div>
-          </button>
-          <button class="gamecard wide strip-card" data-goto="scr-map" id="map-card">
-            <div class="ic">🗺️</div><div><div class="nm">Bản Đồ Chinh Phạt</div>
-            <div class="ds" id="map-card-desc">Thắng ván để cắm cờ chiếm thành trì cùng cả nhà</div></div>
+            <div class="ds">13 bài đọc: cờ · lịch sử · quân sự · văn minh</div></div>
           </button>
         </div>
         <p class="small center foot-note">Đấu với máy 🪖 · Online 2 máy bằng mã phòng 🚩</p>
@@ -846,49 +943,45 @@
           <button class="backbtn" data-goto="scr-home">⬅</button>
           <h2 id="mode-title">Chọn kiểu chơi</h2>
         </div>
-        <div class="modes">
+        <div class="modes modes-top">
           <button class="modebtn" data-mode="ai">
             <span class="ic">🪖</span>
-            <span><span class="nm">Chơi với máy</span><br /><span class="ds">Máy làm đối thủ — chọn 1 trong 4 độ khó: Nông dân, Quan, Hoàng tử, Hoàng đế</span></span>
+            <span><span class="nm">Chơi với máy</span><span class="ds">4 cấp độ khó</span></span>
           </button>
           <button class="modebtn" data-mode="online">
             <span class="ic">🚩</span>
-            <span><span class="nm">Chơi online 2 máy</span><br /><span class="ds">Tạo phòng, gửi mã phòng cho bạn ở máy khác cùng vào chơi</span></span>
+            <span><span class="nm">Online 2 máy</span><span class="ds">Tạo phòng, gửi mã cho bạn</span></span>
           </button>
         </div>
 
         <div id="time-panel" class="panel" style="display:none">
-          <h3>⏱️ Chọn thời gian ván cờ</h3>
-          <p class="note">Mỗi bên có ngần này thời gian cho <b>cả ván</b>: đồng hồ của bên nào đang tới lượt thì chạy, <b>hết giờ là thua</b> ván đó. Áp dụng cho cả đấu máy và online — chơi online thì người tạo phòng chọn, người vào phòng chơi theo đúng mức giờ đó. Chỉ có ở cờ vua và cờ tướng nhé.</p>
+          <h3><span>⏱️ Thời gian ván cờ</span><span class="panel-hint">mỗi bên · hết giờ thua</span></h3>
           <div class="timegrid">
-            <button class="timebtn" data-time="180" type="button">⏱️ 3 phút</button>
-            <button class="timebtn" data-time="300" type="button">⏱️ 5 phút</button>
-            <button class="timebtn" data-time="600" type="button">⏱️ 10 phút</button>
-            <button class="timebtn sel" data-time="0" type="button">♾️ Không tính giờ</button>
+            <button class="timebtn" data-time="180" type="button">3 phút</button>
+            <button class="timebtn" data-time="300" type="button">5 phút</button>
+            <button class="timebtn" data-time="600" type="button">10 phút</button>
+            <button class="timebtn sel" data-time="0" type="button">♾️ Không giờ</button>
           </div>
-          <p class="note" id="time-note" style="margin-top:10px">Đang chọn: <b>Không tính thời gian</b> — chơi thong thả, không có đồng hồ.</p>
         </div>
 
-
         <div id="diff-panel" class="panel" style="display:none">
-          <h3>🪖 Chọn độ khó của máy</h3>
-          <p class="note">Đại Tướng muốn đấu với máy cấp nào? Chọn một cấp là bắt đầu chơi ngay nhé.</p>
-          <div class="modes">
+          <h3><span>🪖 Độ khó của máy</span><span class="panel-hint">chạm là chơi ngay</span></h3>
+          <div class="diffgrid">
             <button class="modebtn" data-diff="farmer">
               <span class="ic">🌾</span>
-              <span><span class="nm">Nông dân — Dễ</span><br /><span class="ds">Máy đi còn ngẫu nhiên, thỉnh thoảng đi nhầm — hợp để mới tập chơi</span></span>
+              <span><span class="nm">Nông dân</span><span class="ds">Dễ · hay đi nhầm</span></span>
             </button>
             <button class="modebtn" data-diff="official">
               <span class="ic">🎖️</span>
-              <span><span class="nm">Quan — Vừa</span><br /><span class="ds">Máy biết ăn quân, giữ quân và chiếu hết khi có cơ hội</span></span>
+              <span><span class="nm">Quan</span><span class="ds">Vừa · biết ăn quân</span></span>
             </button>
             <button class="modebtn" data-diff="prince">
               <span class="ic">🤴</span>
-              <span><span class="nm">Hoàng tử — Khó</span><br /><span class="ds">Máy tính trước nhiều nước, ít khi đi nhầm — khó thắng lắm</span></span>
+              <span><span class="nm">Hoàng tử</span><span class="ds">Khó · ít đi nhầm</span></span>
             </button>
             <button class="modebtn" data-diff="emperor">
               <span class="ic">👑</span>
-              <span><span class="nm">Hoàng đế — Siêu khó</span><br /><span class="ds">Máy tính sâu nhất và chọn nước tốt nhất — thử thách thật sự!</span></span>
+              <span><span class="nm">Hoàng đế</span><span class="ds">Siêu khó · vô địch</span></span>
             </button>
           </div>
         </div>
@@ -901,8 +994,7 @@
             Trong lúc chờ kết nối, Đại Tướng vẫn chơi được <b>với máy 🪖</b> bình thường.
           </div>
           <div id="online-ready" style="display:none">
-            <p class="note">Một người bấm <b>Tạo phòng</b> để lấy mã phòng, gửi mã đó cho người kia.
-            Người kia nhập mã rồi bấm <b>Vào phòng</b>. Cả hai máy phải mở app này và có mạng nhé.</p>
+            <p class="note">Một người <b>tạo phòng</b> lấy mã, người kia nhập mã <b>vào phòng</b> (cả hai máy cần có mạng).</p>
             <div class="rowflex">
               <button class="bigbtn" id="btn-create-room">🚩 Tạo phòng mới</button>
             </div>
@@ -1000,7 +1092,7 @@
         <div class="ranklist" id="rank-list"><p class="small center">Đang tải bảng xếp hạng…</p></div>
         <div class="rank-how">
           <h3>🏅 Cách xếp hạng</h3>
-          <p class="note">Cả gia đình chung <b>một bảng duy nhất</b> cho cả 3 trò. Xếp theo <b>tổng số ván thắng</b> (đấu máy + đấu online), rồi tới <b>thành đã chiếm</b> trên Bản Đồ Chinh Phạt và <b>chuỗi thắng kỷ lục</b>. Thắng ván nào cũng được tính, thua không bị trừ gì đâu nhé!</p>
+          <p class="note">Cả gia đình chung <b>một bảng duy nhất</b> cho cả 3 trò. Xếp theo <b>tổng số ván thắng</b> (đấu máy + đấu online), rồi tới <b>chuỗi thắng kỷ lục</b>. Thắng ván nào cũng được tính, thua không bị trừ gì đâu nhé!</p>
         </div>
       </section>
 
@@ -1010,21 +1102,40 @@
           <button class="backbtn" data-goto="scr-home">⬅</button>
           <h2>🧭 Khám Phá</h2>
         </div>
-        <div class="bubble" style="margin-top:0">📚 Góc đọc thêm của Đại Tướng: tìm hiểu thật kỹ về <b>cờ vua</b>, <b>cờ tướng</b> và 10 đất nước mạnh nhất trong lịch sử thế giới. Bấm vào từng mục để đọc nhé — bài nào cũng dài và chi tiết lắm đó!</div>
-        <div class="modes">
-          <button class="modebtn" data-explore="chess" type="button">
-            <span class="ic">♞</span>
-            <span><span class="nm">Giới thiệu cờ vua</span><br /><span class="ds">Lịch sử hơn 1.500 năm, bàn cờ, từng quân cờ và cách đi, các luật quan trọng nhất</span></span>
-          </button>
-          <button class="modebtn" data-explore="xiangqi" type="button">
-            <span class="ic">🏯</span>
-            <span><span class="nm">Giới thiệu cờ tướng</span><br /><span class="ds">Nguồn gốc từ Trung Quốc, con sông và cung cấm trên bàn cờ, từng quân cờ và cách đi</span></span>
-          </button>
-          <button class="modebtn" data-explore="countries" type="button">
-            <span class="ic">🌍</span>
-            <span><span class="nm">10 đất nước mạnh nhất từ trước đến nay</span><br /><span class="ds">La Mã · Mông Cổ · Ottoman · Việt Nam · Pháp · Nga/Liên Xô · Trung Quốc…</span></span>
-          </button>
+        <div class="bubble">📚 <b>13 bài dài, chi tiết</b>: cờ · lịch sử · quân sự · văn minh — chạm vào bài để đọc nhé!</div>
+        <div class="exp-search"><input id="exp-search" type="search" placeholder="🔎 Tìm bài đọc… (vũ trụ, Bạch Đằng, kỳ quan)" autocomplete="off" /></div>
+
+        <div class="exp-group-wrap">
+          <h3 class="exp-group">♞ Cờ &amp; tư duy</h3>
+          <div class="exp-grid">
+            <button class="exp-tile" data-explore="chess" type="button"><span class="ic">♞</span><span class="nm">Giới thiệu cờ vua</span><span class="ds">Lịch sử 1.500 năm, từng quân cờ và cách đi, luật quan trọng</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="xiangqi" type="button"><span class="ic">🏯</span><span class="nm">Giới thiệu cờ tướng</span><span class="ds">Con sông, cung cấm, từng quân cờ và cách đi</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="caro" type="button"><span class="ic">⚔️</span><span class="nm">Cờ caro &amp; Gomoku</span><span class="ds">Từ trò xếp 5 quân đến môn Renju chuyên nghiệp</span><span class="meta"></span></button>
+          </div>
         </div>
+
+        <div class="exp-group-wrap">
+          <h3 class="exp-group">⚔️ Lịch sử &amp; quân sự</h3>
+          <div class="exp-grid">
+            <button class="exp-tile" data-explore="countries" type="button"><span class="ic">🌍</span><span class="nm">10 đất nước mạnh nhất mọi thời đại</span><span class="ds">La Mã · Mông Cổ · Ottoman · Việt Nam · Pháp…</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="battles" type="button"><span class="ic">💥</span><span class="nm">10 trận đánh đổi dòng lịch sử</span><span class="ds">Salamis, Bạch Đằng, Waterloo, Điện Biên Phủ…</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="vietnam" type="button"><span class="ic">🇻🇳</span><span class="nm">Việt Nam nghìn năm giữ nước</span><span class="ds">Từ Văn Lang, Bạch Đằng đến Điện Biên Phủ và thống nhất</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="weapons" type="button"><span class="ic">🛡️</span><span class="nm">Vũ khí qua các thời đại</span><span class="ds">Từ cung tên, thuốc súng đến xe tăng và máy bay</span><span class="meta"></span></button>
+          </div>
+        </div>
+
+        <div class="exp-group-wrap">
+          <h3 class="exp-group">🏛️ Văn minh &amp; khám phá</h3>
+          <div class="exp-grid">
+            <button class="exp-tile" data-explore="civs" type="button"><span class="ic">🏺</span><span class="nm">Các nền văn minh cổ đại vĩ đại</span><span class="ds">Ai Cập, Lưỡng Hà, Maya, Hy Lạp và nhiều hơn nữa</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="wonders" type="button"><span class="ic">🗿</span><span class="nm">Những kỳ quan của nhân loại</span><span class="ds">7 kỳ quan cổ đại và những công trình còn đứng vững</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="silkroad" type="button"><span class="ic">🐫</span><span class="nm">Con đường Tơ lụa</span><span class="ds">Hành trình nối liền Đông – Tây suốt hơn nghìn năm</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="inventions" type="button"><span class="ic">💡</span><span class="nm">Phát minh đổi thay thế giới</span><span class="ds">Giấy, la bàn, điện, máy tính và Internet</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="ocean" type="button"><span class="ic">⛵</span><span class="nm">Đại dương &amp; hải trình vĩ đại</span><span class="ds">Người Polynesia, Viking, Trịnh Hòa, Magellan…</span><span class="meta"></span></button>
+            <button class="exp-tile" data-explore="space" type="button"><span class="ic">🚀</span><span class="nm">Chinh phục vũ trụ</span><span class="ds">Từ Sputnik, Gagarin, Apollo đến Sao Hỏa</span><span class="meta"></span></button>
+          </div>
+        </div>
+        <p class="exp-empty" id="exp-empty">Chưa thấy bài nào khớp — thử gõ từ khác nhé 🔎</p>
       </section>
 
       <!-- ============ KHÁM PHÁ — CHI TIẾT ============ -->
@@ -1033,24 +1144,19 @@
           <button class="backbtn" data-goto="scr-explore">⬅</button>
           <h2 id="explore-title">Khám Phá</h2>
         </div>
-        <div class="explore-body" id="explore-body"></div>
-        <button class="bigbtn ghost" data-goto="scr-explore" type="button" style="margin-top:16px">⬅ Quay lại mục Khám Phá</button>
-      </section>
-
-      <!-- ============ BẢN ĐỒ CHINH PHẠT ============ -->
-      <section id="scr-map" class="screen">
-        <div class="topbar">
-          <button class="backbtn" data-goto="scr-home">⬅</button>
-          <h2>🗺️ Bản Đồ Chinh Phạt</h2>
+        <div class="exp-tools">
+          <span class="lbl" id="explore-readtime"></span>
+          <button class="exp-fontbtn" data-expfont="fs-small" type="button" title="Chữ nhỏ">A−</button>
+          <button class="exp-fontbtn sel" data-expfont="" type="button" title="Chữ vừa">A</button>
+          <button class="exp-fontbtn" data-expfont="fs-big" type="button" title="Chữ to">A+</button>
         </div>
-        <div class="bubble" style="margin-top:0">🚩 Mỗi ván <b>thắng</b> (đánh máy hoặc online), Đại Tướng được cắm cờ của mình lên <b>một thành trì hoặc đảo chưa ai chiếm</b> (12 thành trì + 12 đảo). Nếu bản đồ đã kín cờ, thắng online trước một chủ thành thì <b>cướp luôn địa điểm</b> của họ! Bản đồ chung cho <b>cả gia đình</b>.</div>
-        <p class="small" id="map-my"></p>
-        <h3 class="puzhead">🏰 Thành trì</h3>
-        <div class="map-grid" id="map-grid"></div>
-        <h3 class="puzhead">🏝️ Quần đảo</h3>
-        <div class="map-grid" id="map-grid2"></div>
-        <h3 class="puzhead">🏆 Bảng Chinh Phạt Gia Đình</h3>
-        <div class="ranklist" id="map-list"></div>
+        <details class="exp-toc-wrap" id="explore-toc-wrap"><summary>📑 Mục lục bài này — chạm để mở</summary><div class="exp-toc" id="explore-toc"></div></details>
+        <div class="explore-body" id="explore-body"></div>
+        <div class="exp-nav">
+          <button id="exp-prev" type="button">⬅ Bài trước</button>
+          <button id="exp-next" class="next" type="button">Bài tiếp theo ➡</button>
+        </div>
+        <button class="bigbtn ghost" data-goto="scr-explore" type="button" style="margin-top:10px;width:100%">🧭 Quay lại mục Khám Phá</button>
       </section>
 
     </div>
@@ -4035,7 +4141,7 @@ $("btn-sound").addEventListener("click", toggleSound);
 $("btn-sound-home").addEventListener("click", toggleSound);
 $("btn-undo").addEventListener("click", () => {
   if (!S) return;
-  hideBanner(); S.bannerShown = false; S._bearEnd = false; S._recordGiven = false; S._fxDone = false;
+  hideBanner(); S.bannerShown = false; S._bearEnd = false; S._recordGiven = false;
   S.hintMove = null; S.hintCell = null;
   setBear("Không sao đâu, đi lại nước khác hay hơn nhé Đại Tướng! 🐾");
 });
@@ -4241,14 +4347,9 @@ $("btn-login").addEventListener("click", doLogin);
 $("btn-logout").addEventListener("click", doLogout);
 $("login-name").addEventListener("keydown", (e) => { if (e.key === "Enter") doLogin(); });
 
-/* --- Bảng xếp hạng chung cả gia đình: thắng · chuỗi thắng · thành --- */
+/* --- Bảng xếp hạng chung cả gia đình: ván thắng · chuỗi thắng --- */
 let rankData = null;
-let rankCities = null;
 let rankListening = false;
-function cityCountOf(uid){
-  const cities = rankCities || (typeof currentCities === "function" ? currentCities() : {});
-  return Object.keys(cities).reduce((n, k) => n + (cities[k] && cities[k].uid === uid ? 1 : 0), 0);
-}
 function renderRank(){
   const list = $("rank-list"); if (!list) return;
   const note = $("rank-note");
@@ -4258,8 +4359,8 @@ function renderRank(){
   let rows = [];
   if (rankData) rows = Object.keys(rankData).map(uid => ({ uid: uid, rec: rankData[uid] || {} }));
   if (!rows.length && Player) rows = [{ uid: Player.uid, rec: { name: Player.name, avatar: Prog.avatar, record: Prog.record } }];
-  rows.forEach(row => { row.r = recordOf(row.rec); row.cities = cityCountOf(row.uid); });
-  rows.sort((a, b) => (b.r.wins - a.r.wins) || (b.cities - a.cities) || (b.r.bestStreak - a.r.bestStreak)
+  rows.forEach(row => { row.r = recordOf(row.rec); });
+  rows.sort((a, b) => (b.r.wins - a.r.wins) || (b.r.bestStreak - a.r.bestStreak)
     || String(a.rec.name || "").localeCompare(String(b.rec.name || ""), "vi"));
   if (!rows.length){
     list.innerHTML = '<p class="small center">Chưa có ai trong gia đình trên bảng. Thắng ván đầu tiên là có tên ngay!</p>';
@@ -4276,7 +4377,7 @@ function renderRank(){
       + '<span class="rankname">' + escHtml(row.rec.name || "?") + (isMe ? ' <span class="rankyou">(mình)</span>' : "") + '</span>'
       + '<span class="rankpts">🏆 ' + row.r.wins + ' ván thắng</span>'
       + '<span class="rankstats">🤖 Thắng máy <b>' + row.r.aiWins + '</b> · 🚩 Thắng online <b>' + row.r.onlineWins
-      + '</b> · 🔥 Chuỗi thắng kỷ lục <b>' + row.r.bestStreak + '</b> · 🏰 Thành đã chiếm <b>' + row.cities + '/24</b></span>';
+      + '</b> · 🔥 Chuỗi thắng kỷ lục <b>' + row.r.bestStreak + '</b></span>';
     list.appendChild(div);
   });
 }
@@ -4287,10 +4388,6 @@ function loadRank(){
   // Chỉ đọc node leaderboard công khai (tên/avatar/thành tích), không đọc members
   Online.db.ref("groups/" + FAMILY_KEY + "/leaderboard").on("value", snap => {
     rankData = snap.val() || {};
-    if (document.body.dataset.screen === "scr-rank") renderRank();
-  });
-  Online.db.ref("groups/" + FAMILY_KEY + "/map/cities").on("value", snap => {
-    rankCities = snap.val() || {};
     if (document.body.dataset.screen === "scr-rank") renderRank();
   });
 }
@@ -4484,10 +4581,6 @@ setInterval(function(){
 function syncTimeButtons(){
   document.querySelectorAll("[data-time]").forEach(b =>
     b.classList.toggle("sel", (parseInt(b.dataset.time, 10) | 0) === (App.timeLimit | 0)));
-  const n = $("time-note");
-  if (n) n.innerHTML = (App.timeLimit | 0) > 0
-    ? "Đang chọn: <b>" + timeLabel(App.timeLimit) + "</b> cho mỗi bên — đồng hồ chạy theo lượt đi, hết giờ là thua."
-    : "Đang chọn: <b>Không tính thời gian</b> — chơi thong thả, không có đồng hồ.";
 }
 document.querySelectorAll("[data-time]").forEach(b =>
   b.addEventListener("click", () => { App.timeLimit = parseInt(b.dataset.time, 10) | 0; syncTimeButtons(); sndMove(); }));
@@ -4510,14 +4603,87 @@ syncTimeButtons();
    sự thật tuyệt đối — trong bài đã ghi rõ điều này.
    ===================================================================== */
 const EXPLORE = {};
+const EXPLORE_ORDER = ["chess", "xiangqi", "caro", "countries", "battles", "vietnam", "weapons",
+  "civs", "wonders", "silkroad", "inventions", "ocean", "space"];
+let exploreKey = null;
+function exploreMinutes(item){
+  const words = item.html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 190));
+}
+function updateExploreTiles(){
+  const read = (Prog && Prog.exploreRead) || {};
+  document.querySelectorAll("[data-explore]").forEach(b => {
+    const item = EXPLORE[b.dataset.explore];
+    const meta = b.querySelector(".meta");
+    if (!item || !meta) return;
+    meta.innerHTML = "⏱️ ~" + exploreMinutes(item) + " phút đọc"
+      + (read[b.dataset.explore] ? ' · <span class="read-mark">✓ Đã đọc</span>' : "");
+  });
+}
 function openExplore(key){
   const item = EXPLORE[key]; if (!item) return;
+  exploreKey = key;
   $("explore-title").textContent = item.title;
-  $("explore-body").innerHTML = item.html;
+  $("explore-readtime").textContent = "⏱️ Khoảng " + exploreMinutes(item) + " phút đọc";
+  const body = $("explore-body");
+  body.innerHTML = item.html;
+  /* Mục lục nhỏ: chạm là nhảy tới đúng phần */
+  const toc = $("explore-toc");
+  toc.innerHTML = "";
+  const heads = body.querySelectorAll(".exp-item > h3, .exp-item > h4");
+  heads.forEach((h, i) => {
+    const sec = h.closest(".exp-item");
+    sec.id = "exp-sec-" + i;
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.textContent = h.textContent.replace(/^\S+\s+/, "").replace(/^\d+\.\s*/, "");
+    chip.addEventListener("click", () => sec.scrollIntoView({ behavior: "smooth", block: "start" }));
+    toc.appendChild(chip);
+  });
+  $("explore-toc-wrap").style.display = heads.length > 1 ? "" : "none";
+  $("explore-toc-wrap").open = false;
+  /* Đánh dấu đã đọc + nút bài trước / bài tiếp theo */
+  Prog.exploreRead = Prog.exploreRead || {};
+  Prog.exploreRead[key] = true; saveProg(); updateExploreTiles();
+  const idx = EXPLORE_ORDER.indexOf(key);
+  const prev = EXPLORE[EXPLORE_ORDER[(idx - 1 + EXPLORE_ORDER.length) % EXPLORE_ORDER.length]];
+  const next = EXPLORE[EXPLORE_ORDER[(idx + 1) % EXPLORE_ORDER.length]];
+  $("exp-prev").textContent = "⬅ " + (prev ? prev.title : "Bài trước");
+  $("exp-next").textContent = (next ? next.title : "Bài tiếp theo") + " ➡";
   show("scr-explore-detail");
+  window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-explore]").forEach(b =>
   b.addEventListener("click", () => openExplore(b.dataset.explore)));
+$("exp-prev").addEventListener("click", () => {
+  const i = EXPLORE_ORDER.indexOf(exploreKey);
+  openExplore(EXPLORE_ORDER[(i - 1 + EXPLORE_ORDER.length) % EXPLORE_ORDER.length]);
+});
+$("exp-next").addEventListener("click", () => {
+  const i = EXPLORE_ORDER.indexOf(exploreKey);
+  openExplore(EXPLORE_ORDER[(i + 1) % EXPLORE_ORDER.length]);
+});
+document.querySelectorAll("[data-expfont]").forEach(b =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("[data-expfont]").forEach(x => x.classList.toggle("sel", x === b));
+    $("explore-body").className = "explore-body" + (b.dataset.expfont ? " " + b.dataset.expfont : "");
+  }));
+/* Tìm bài đọc: lọc ô bài theo chữ gõ, ẩn nhóm trống */
+$("exp-search").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll(".exp-group-wrap").forEach(wrap => {
+    let visible = 0;
+    wrap.querySelectorAll("[data-explore]").forEach(tile => {
+      const hit = !q || tile.textContent.toLowerCase().includes(q);
+      tile.style.display = hit ? "" : "none";
+      if (hit) visible++;
+    });
+    wrap.style.display = visible ? "" : "none";
+    if (visible) any = true;
+  });
+  $("exp-empty").style.display = any ? "none" : "block";
+});
 
 EXPLORE.chess = { title: "♞ Giới Thiệu Cờ Vua", html: `
 <div class="exp-note">♞ <b>Cờ vua</b> được nhiều người gọi là "môn thể thao trí tuệ vua" — trò chơi bàn cờ nổi tiếng nhất hành tinh, với hàng trăm triệu người chơi ở mọi lứa tuổi. Một ván cờ vua giống như một trận đánh thu nhỏ: hai vị chỉ huy điều khiển đội quân của mình trên chiến trường 64 ô, và thắng thua hoàn toàn do tài suy nghĩ, không hề có may rủi.</div>
@@ -4646,15 +4812,237 @@ EXPLORE.countries = { title: "🌍 10 Đất Nước Mạnh Nhất Mọi Thời 
 <p><b>Vì sao mạnh?</b> Sức mạnh truyền thống của Trung Quốc đến từ dân số khổng lồ, nền nông nghiệp lúa nước năng suất cao ở các đồng bằng sông lớn, và một bộ máy nhà nước tập quyền có truyền thống thi cử chọn quan lại từ rất sớm. Đây cũng là quê hương của <b>bốn phát minh lớn</b> ảnh hưởng đến cả nhân loại: <b>giấy, kỹ thuật in ấn, thuốc súng và la bàn</b>. Thời nhà Đường (thế kỷ 7–9), kinh đô Trường An là một trong những thành phố lớn và quốc tế nhất thế giới; thời nhà Tống (thế kỷ 10–13), kinh tế thương mại, gang thép và hàng hải của Trung Quốc đi trước châu Âu nhiều mặt.</p>
 <p><b>Giai đoạn khó khăn và sự trỗi dậy trở lại.</b> Thế kỷ 19 và nửa đầu thế kỷ 20 là giai đoạn Trung Quốc suy yếu, thua trong các cuộc chiến tranh Nha phiến, bị nhiều nước ngoài xâm phạm và trải qua nội chiến kéo dài. Nước <b>Cộng hòa Nhân dân Trung Hoa</b> thành lập năm 1949; từ năm 1978, chính sách cải cách mở cửa đưa Trung Quốc tăng trưởng kinh tế nhanh bậc nhất thế giới trong hơn 40 năm, hàng trăm triệu người thoát nghèo. Ngày nay Trung Quốc là <b>nền kinh tế lớn thứ hai thế giới</b> (theo GDP danh nghĩa), nước sản xuất công nghiệp và xuất khẩu lớn nhất, có lực lượng quân đội thường trực đông nhất thế giới về quân số và — theo nhiều thống kê quốc tế — hải quân có số lượng tàu chiến lớn nhất. Ít đất nước nào trong lịch sử vừa từng là số một thế giới suốt nhiều thế kỷ, vừa quay lại nhóm dẫn đầu sau một giai đoạn dài suy yếu như Trung Quốc.</p></div>
 ` };
+
+EXPLORE.caro = { title: "⚔️ Cờ Caro & Gomoku", html: `
+<div class="exp-note">⚔️ <b>Cờ caro</b> là trò chơi tưởng đơn giản nhất thế giới: hai người lần lượt đặt quân X và O, ai xếp được <b>5 quân liền nhau</b> theo hàng ngang, dọc hoặc chéo trước là thắng. Nhưng đừng coi thường — đằng sau năm quân cờ nhỏ bé là cả một môn thể thao trí tuệ có giải vô địch thế giới, luật cấm nước tinh vi và những thế cờ phải tính trước hàng chục nước.</div>
+<div class="exp-item"><h3>📜 1. Nguồn gốc: từ bàn cờ vây đến sân trường Việt Nam</h3>
+<p>Trò xếp năm quân có tổ tiên rất xa xưa ở Trung Quốc, nơi nó được gọi là <b>Ngũ Tử Kỳ</b> (cờ năm quân) và thường chơi ngay trên bàn cờ vây 19×19 đường kẻ, bằng chính những quân cờ vây đen trắng. Các nhà khảo cổ tìm thấy dấu vết của trò chơi này từ nhiều thế kỷ trước, và nó được xem là một trong những trò chơi bàn cờ cổ nhất còn được chơi đến ngày nay.</p>
+<p>Trò chơi lan sang Nhật Bản với tên <b>Gomoku</b> ("go" là năm, "moku" là quân cờ), rồi theo chân người Nhật và người Hoa đi khắp thế giới. Ở Việt Nam, trò chơi được chơi trên giấy kẻ ô ly trong lớp học với hai ký hiệu X và O nên mang tên thân quen <b>cờ caro</b> — "caro" chính là ô vuông kẻ trên giấy. Chỉ cần một tờ giấy và hai cây bút là hai người bạn đã có thể đấu trí cả buổi.</p>
+<p>Điều thú vị là cùng một luật chơi đơn giản, mỗi nước lại phát triển theo một hướng: học sinh Việt Nam chơi tự do trên giấy ô ly, còn ở Nhật Bản, Trung Quốc, Hàn Quốc và châu Âu, Gomoku được nâng thành môn thi đấu chuyên nghiệp với bàn cờ 15×15, đồng hồ tính giờ và hệ thống xếp hạng như cờ vua.</p></div>
+<div class="exp-item"><h3>🎯 2. Vì sao người đi trước có lợi thế lớn?</h3>
+<p>Trong cờ caro tự do, người đi trước (quân X, hoặc quân đen trong Gomoku) có lợi thế rất lớn: họ luôn là người tạo ra mối đe dọa đầu tiên, còn người đi sau gần như chỉ lo chặn. Các kỳ thủ chuyên nghiệp nhận ra nếu cả hai đều chơi hoàn hảo, người đi trước gần như chắc chắn thắng trong luật tự do. Vì vậy, để ván cờ công bằng, người ta nghĩ ra nhiều cách cân bằng.</p>
+<ul>
+<li><b>Luật chặn hai đầu (luật Việt Nam quen thuộc):</b> xếp đủ 5 quân nhưng bị đối thủ chặn kín cả hai đầu thì <b>không tính thắng</b>. Luật này khiến người đi trước khó thắng áp đảo và ván cờ kịch tính hơn nhiều.</li>
+<li><b>Luật Renju (Nhật Bản):</b> người đi trước bị cấm các nước quá mạnh như tạo hai hàng bốn cùng lúc ("tứ tứ"), hai hàng ba mở cùng lúc ("tam tam") hoặc xếp quá 5 quân ("trường liên"). Đi vào nước cấm là thua ngay.</li>
+<li><b>Luật đổi bên (swap):</b> một người đặt những nước đầu tiên, người còn lại được chọn cầm bên nào — cách này buộc người mở cờ phải đi thật cân bằng.</li>
+</ul>
+<p>Trong app này, cờ caro dùng luật chặn hai đầu thân thuộc với người Việt: đủ năm quân mà hai đầu đều bị chặn thì chưa thắng, phải tìm đường khác. Đây là luật khiến nhiều ván cờ tưởng đã thắng lại bị lật ngược vào phút chót!</p></div>
+<div class="exp-item"><h3>🧠 3. Những thế cờ phải thuộc lòng</h3>
+<p>Người chơi giỏi không đặt quân tùy tiện mà luôn nghĩ theo các "hình thế". Bốn khái niệm quan trọng nhất là:</p>
+<ul>
+<li><b>Hàng bốn mở (open four):</b> bốn quân liền nhau, hai đầu đều trống. Đây là thế thắng chắc chắn vì đối thủ chỉ chặn được một đầu.</li>
+<li><b>Hàng bốn một đầu (four):</b> bốn quân bị chặn một đầu hoặc hở ở giữa (ví dụ XXX_X). Đối thủ buộc phải chặn ngay ô còn lại, nếu không sẽ thua ở nước sau.</li>
+<li><b>Hàng ba mở (open three):</b> ba quân liền nhau hai đầu trống, nước sau thành hàng bốn mở. Đây là mối đe dọa nguy hiểm thứ hai, thường phải chặn từ sớm.</li>
+<li><b>Thế đôi (double threat):</b> một nước đi tạo ra hai mối đe dọa cùng lúc, chẳng hạn vừa thành hàng bốn vừa thành hàng ba mở. Đối thủ chỉ chặn được một, nên thế đôi gần như đồng nghĩa với chiến thắng.</li>
+</ul>
+<p>Bí quyết của các cao thủ nằm ở chỗ họ không chỉ tấn công mà còn <b>tạo ra chuỗi nước ép buộc</b>: mỗi nước đi đều là một hàng bốn, buộc đối thủ phải chặn theo đúng ô mình muốn, và trong lúc đối thủ mải chặn, quân của mình dần xếp thành một thế đôi không thể đỡ. Trong giới Gomoku, chuỗi tấn công như vậy được gọi là "VCF" — thắng bằng các hàng bốn liên tiếp.</p></div>
+<div class="exp-item"><h3>🏆 4. Gomoku chuyên nghiệp và máy tính</h3>
+<p>Liên đoàn Gomoku và Renju quốc tế tổ chức giải vô địch thế giới từ cuối thế kỷ 20, quy tụ các kỳ thủ mạnh nhất từ Nhật Bản, Trung Quốc, Hàn Quốc, Nga, Estonia và nhiều nước châu Âu. Một ván đấu chuyên nghiệp có thể kéo dài hàng chục nước, mỗi nước được tính toán kỹ như một nước cờ vua.</p>
+<p>Máy tính cũng rất mạnh ở môn này: vì bàn cờ 15×15 có tới 225 ô, số khả năng là khổng lồ, nhưng các chương trình Gomoku hiện đại biết tập trung vào những ô gần quân đã đặt và đánh giá hình thế rất nhanh. Trong app này, máy cấp Hoàng đế cũng chơi theo nguyên tắc đó: thắng ngay khi có thể, chặn hàng bốn của đối thủ, chặn hàng ba mở nguy hiểm và tự tạo thế đôi khi có cơ hội.</p>
+<p>Lần tới khi chơi cờ caro, Đại Tướng hãy thử nhớ ba điều: <b>đừng để đối thủ có hàng ba mở, luôn tìm nước tạo hai mối đe dọa cùng lúc, và khi bị ép chặn, hãy chặn ở ô đồng thời tạo cơ hội cho mình</b>. Chỉ ba điều đó thôi đã đủ thắng phần lớn bạn bè rồi!</p></div>
+` };
+
+EXPLORE.battles = { title: "💥 10 Trận Đánh Đổi Dòng Lịch Sử", html: `
+<div class="exp-note">💥 Lịch sử nhân loại nhiều lần rẽ sang hướng khác chỉ sau <b>một ngày giao chiến</b>. Mười trận đánh dưới đây được nhiều sử gia nhắc tới như những bước ngoặt: nếu kết quả ngược lại, bản đồ thế giới, ngôn ngữ và văn hóa của chúng ta hôm nay có thể đã rất khác. Mỗi trận đều có một bài học riêng về mưu lược, địa hình và lòng người.</div>
+<div class="exp-item"><h3>⛵ 1. Salamis (480 TCN) — Hy Lạp thoát khỏi đế quốc Ba Tư</h3>
+<p>Đế quốc Ba Tư của vua Xerxes đem một hạm đội khổng lồ sang xâm lược Hy Lạp. Người Athens sơ tán toàn bộ dân khỏi thành phố, dồn hết hy vọng vào hạm đội của mình và dụ tàu Ba Tư vào eo biển hẹp Salamis, nơi số lượng đông đảo trở thành gánh nặng: tàu Ba Tư chen chúc, không quay trở được, trong khi tàu Hy Lạp nhỏ và nhanh nhẹn luồn lách đánh từng chiếc một.</p>
+<p>Chiến thắng Salamis cứu nền dân chủ Athens non trẻ — nơi sản sinh triết học, kịch nghệ, lịch sử học và nhiều nền móng của văn minh phương Tây. Bài học của trận này: <b>chọn chiến trường có lợi cho mình quan trọng không kém số quân</b>.</p></div>
+<div class="exp-item"><h3>🐎 2. Gaugamela (331 TCN) — Alexander đánh sập đế quốc Ba Tư</h3>
+<p>Alexander Đại đế dẫn khoảng vài chục nghìn quân Macedonia đối đầu với đại quân Ba Tư đông gấp nhiều lần trên đồng bằng Gaugamela (Iraq ngày nay). Thay vì lao thẳng vào trung tâm, Alexander cho quân tiến chéo sang phải, kéo giãn đội hình địch, rồi bất ngờ tung kỵ binh tinh nhuệ xuyên qua khe hở vừa mở, đánh thẳng vào vị trí của vua Darius. Darius bỏ chạy, toàn bộ đế quốc Ba Tư tan rã.</p>
+<p>Sau Gaugamela, văn hóa Hy Lạp lan khắp Trung Đông và tới tận Ấn Độ, mở ra thời kỳ Hy Lạp hóa kéo dài nhiều thế kỷ. Đây vẫn là ví dụ kinh điển về <b>đánh vào điểm yếu nhất của hệ thống chỉ huy</b> thay vì đối đầu sức mạnh.</p></div>
+<div class="exp-item"><h3>🌊 3. Bạch Đằng (938) — Việt Nam giành độc lập sau nghìn năm</h3>
+<p>Sau hơn một nghìn năm Bắc thuộc, Ngô Quyền đối mặt với hạm đội Nam Hán đang tiến vào sông Bạch Đằng. Ông cho đóng hàng nghìn cọc gỗ bịt sắt dưới lòng sông, chờ thủy triều lên thì cho thuyền nhẹ ra khiêu chiến rồi giả vờ rút lui, dụ hạm đội địch đuổi theo vào bãi cọc. Khi thủy triều rút, thuyền địch mắc cạn trên cọc, quân Việt từ hai bờ ào ra đánh, hạm đội Nam Hán bị tiêu diệt gần như toàn bộ.</p>
+<p>Chiến thắng Bạch Đằng chấm dứt thời kỳ Bắc thuộc, mở đầu kỷ nguyên độc lập lâu dài của Việt Nam. Ba trăm năm sau, Trần Hưng Đạo lại dùng chính bãi cọc Bạch Đằng để đánh tan thủy quân Mông Cổ năm 1288. Bài học: <b>hiểu địa hình và thủy triều quê hương mình là một loại vũ khí</b>.</p></div>
+<div class="exp-item"><h3>🏹 4. Hastings (1066) — nước Anh đổi chủ trong một ngày</h3>
+<p>William xứ Normandy (Pháp) đổ bộ lên Anh và đối đầu với vua Harold trên một ngọn đồi gần Hastings. Quân Anh xếp thành bức tường khiên vững chắc trên cao, kỵ binh Norman nhiều lần xông lên đều bị đẩy lùi. Bước ngoặt đến khi quân Norman giả vờ tháo chạy: một bộ phận quân Anh rời vị trí đuổi theo, đội hình vỡ ra, kỵ binh Norman quay lại phản công. Vua Harold tử trận, William lên ngôi vua nước Anh.</p>
+<p>Từ đó, tiếng Pháp của người Norman trộn với tiếng Anh cổ, tạo nên tiếng Anh hiện đại với kho từ vựng khổng lồ. Một trận đánh đã thay đổi cả một ngôn ngữ.</p></div>
+<div class="exp-item"><h3>🏜️ 5. Ain Jalut (1260) — lần đầu quân Mông Cổ bị chặn đứng</h3>
+<p>Đế quốc Mông Cổ từng quét qua châu Á và châu Âu gần như không đối thủ. Năm 1260, tại Ain Jalut (Palestine ngày nay), quân Mamluk của Ai Cập dùng kế giả thua rút lui, dụ kỵ binh Mông Cổ vào thung lũng rồi bất ngờ bao vây từ các ngọn đồi xung quanh. Quân Mông Cổ thua trận lớn lần đầu tiên trong lịch sử chinh phạt của họ.</p>
+<p>Chiến thắng này cứu Ai Cập và các thánh địa Hồi giáo khỏi bị tàn phá như Baghdad trước đó, đồng thời cho thấy quân Mông Cổ không phải bất khả chiến bại — điều khích lệ nhiều nước khác đứng lên chống lại.</p></div>
+<div class="exp-item"><h3>🏰 6. Constantinople (1453) — một đế quốc nghìn năm sụp đổ</h3>
+<p>Constantinople, thủ đô của đế quốc Byzantine, từng đứng vững hơn một nghìn năm nhờ những bức tường thành vĩ đại. Năm 1453, sultan Ottoman Mehmed II đem tới những khẩu pháo khổng lồ — loại vũ khí mới có thể bắn vỡ tường thành từng được xem là bất khả xâm phạm — và còn cho kéo thuyền vượt qua đất liền để vào vịnh sau lưng thành phố. Sau gần hai tháng vây hãm, thành thất thủ.</p>
+<p>Sự kiện này khép lại thời Trung Cổ ở châu Âu, cắt đứt đường thương mại đất liền sang phương Đông, thúc đẩy người châu Âu tìm đường biển — và từ đó mở ra kỷ nguyên khám phá đại dương.</p></div>
+<div class="exp-item"><h3>⚓ 7. Lepanto (1571) — trận hải chiến lớn cuối thời thuyền chèo</h3>
+<p>Hạm đội Ottoman và liên minh các nước châu Âu gặp nhau ở vịnh Lepanto (Hy Lạp) trong một trong những trận hải chiến lớn nhất lịch sử, với hàng trăm tàu chiến và hàng chục nghìn binh sĩ. Liên minh châu Âu thắng lớn, chặn đứng đà mở rộng của Ottoman trên Địa Trung Hải.</p>
+<p>Lepanto cũng là trận đánh lớn cuối cùng mà thuyền chèo tay còn đóng vai trò chính; sau đó, tàu buồm gắn đại bác dần thống trị biển cả trong nhiều thế kỷ.</p></div>
+<div class="exp-item"><h3>🌧️ 8. Waterloo (1815) — dấu chấm hết của Napoléon</h3>
+<p>Sau khi trốn khỏi đảo Elba và giành lại quyền lực, Napoléon đem quân đánh liên quân Anh – Phổ tại Waterloo (Bỉ ngày nay). Trận đánh diễn ra trong mưa bùn, quân Pháp nhiều lần tấn công sườn đồi của Wellington mà không phá vỡ được. Cuối ngày, quân Phổ của Blücher đến kịp thời đánh vào sườn quân Pháp, đội hình Pháp sụp đổ, Napoléon bị lưu đày lần cuối.</p>
+<p>Waterloo khép lại hơn hai mươi năm chiến tranh cách mạng và Napoléon ở châu Âu, mở ra một thế kỷ tương đối hòa bình cho lục địa này.</p></div>
+<div class="exp-item"><h3>✈️ 9. Midway (1942) — bước ngoặt trên Thái Bình Dương</h3>
+<p>Sáu tháng sau trận Trân Châu Cảng, hải quân Nhật Bản định chiếm đảo Midway để dụ hạm đội Mỹ ra quyết chiến. Nhưng tình báo Mỹ đã giải mã được một phần mật mã của Nhật, biết trước kế hoạch và mai phục sẵn. Trong một ngày, máy bay ném bom bổ nhào của Mỹ đánh chìm bốn tàu sân bay chủ lực của Nhật, trong khi Mỹ mất một chiếc.</p>
+<p>Từ Midway, thế chủ động trên Thái Bình Dương chuyển sang phía Mỹ. Trận này cho thấy trong chiến tranh hiện đại, <b>thông tin tình báo có thể mạnh hơn cả số tàu chiến</b>.</p></div>
+<div class="exp-item"><h3>🇻🇳 10. Điện Biên Phủ (1954) — "lừng lẫy năm châu, chấn động địa cầu"</h3>
+<p>Quân đội Pháp xây dựng tập đoàn cứ điểm Điện Biên Phủ trong một thung lũng, tin rằng pháo binh và không quân của họ sẽ nghiền nát mọi cuộc tấn công. Quân đội nhân dân Việt Nam dưới sự chỉ huy của Đại tướng Võ Nguyên Giáp đã kéo pháo lên núi bằng sức người, đào hào vây quanh cứ điểm và siết chặt vòng vây suốt 56 ngày đêm. Ngày 7-5-1954, cứ điểm thất thủ, tướng De Castries bị bắt.</p>
+<p>Chiến thắng Điện Biên Phủ buộc Pháp ký Hiệp định Genève, chấm dứt chiến tranh ở Đông Dương và cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên khắp thế giới. Nó cũng là minh chứng rằng <b>một đội quân nhỏ hơn vẫn có thể thắng nếu biết chọn cách đánh phù hợp và kiên trì đến cùng</b> — bài học chung của cả mười trận đánh trong bài này.</p></div>
+` };
+
+EXPLORE.vietnam = { title: "🇻🇳 Việt Nam Nghìn Năm Giữ Nước", html: `
+<div class="exp-note">🇻🇳 Ít dân tộc nào trên thế giới phải chống lại nhiều cuộc xâm lược từ các đế quốc lớn như Việt Nam — và cũng ít dân tộc nào giữ được độc lập, tiếng nói và bản sắc của mình bền bỉ đến vậy. Câu chuyện nghìn năm giữ nước không chỉ là chuyện đánh giặc, mà còn là chuyện một nền văn minh lúa nước nhỏ bé biết học hỏi, thích ứng và không bao giờ chịu khuất phục.</div>
+<div class="exp-item"><h3>🌾 1. Văn Lang – Âu Lạc: buổi đầu dựng nước</h3>
+<p>Theo truyền thuyết và các di chỉ khảo cổ, nhà nước đầu tiên của người Việt là <b>Văn Lang</b> của các vua Hùng, hình thành trên lưu vực sông Hồng cách đây hơn hai nghìn năm. Văn hóa Đông Sơn với những chiếc trống đồng tinh xảo cho thấy một xã hội nông nghiệp lúa nước đã phát triển cao: biết đúc đồng, làm thủy lợi, tổ chức làng xã chặt chẽ.</p>
+<p>An Dương Vương lập nước <b>Âu Lạc</b>, xây thành Cổ Loa — một trong những thành đất lớn nhất Đông Nam Á thời bấy giờ, với hệ thống hào lũy xoắn ốc và nỏ liên châu bắn được nhiều mũi tên cùng lúc. Dù Âu Lạc cuối cùng rơi vào tay nhà Triệu rồi nhà Hán, nền móng làng xã, tiếng Việt và phong tục của người Việt đã đủ vững để tồn tại qua thử thách dài nhất trong lịch sử dân tộc.</p></div>
+<div class="exp-item"><h3>🔥 2. Nghìn năm Bắc thuộc và những cuộc khởi nghĩa</h3>
+<p>Từ năm 111 TCN, Việt Nam bị các triều đại phương Bắc cai trị trong hơn một nghìn năm. Các chính quyền đô hộ tìm cách đồng hóa: dạy chữ Hán, áp đặt luật lệ và phong tục của họ. Nhưng người Việt vẫn nói tiếng Việt trong làng xã của mình, giữ tục thờ cúng tổ tiên, ăn trầu, nhuộm răng đen và không ngừng nổi dậy.</p>
+<ul>
+<li><b>Hai Bà Trưng (40–43):</b> Trưng Trắc và Trưng Nhị phất cờ khởi nghĩa, chiếm được hàng chục thành, xưng vương trong ba năm trước khi bị nhà Hán đàn áp.</li>
+<li><b>Bà Triệu (248):</b> Triệu Thị Trinh cưỡi voi ra trận, với câu nói nổi tiếng về ý chí không chịu làm nô lệ.</li>
+<li><b>Lý Bí (542–602):</b> lập nước Vạn Xuân, xưng Lý Nam Đế — lần đầu tiên người Việt tự đặt quốc hiệu riêng và đúc tiền riêng.</li>
+<li><b>Phùng Hưng, Mai Thúc Loan</b> và nhiều cuộc nổi dậy khác khiến chính quyền đô hộ không bao giờ thực sự yên ổn.</li>
+</ul>
+<p>Nghìn năm ấy, người Việt vừa chống đồng hóa vừa học hỏi những gì hay của văn minh phương Bắc: chữ viết, kỹ thuật, tổ chức nhà nước. Chính sự kết hợp "giữ gốc mà biết học" này giúp Việt Nam bật dậy mạnh mẽ khi thời cơ đến.</p></div>
+<div class="exp-item"><h3>🌊 3. Kỷ nguyên độc lập: Ngô, Đinh, Tiền Lê, Lý, Trần</h3>
+<p>Chiến thắng <b>Bạch Đằng năm 938</b> của Ngô Quyền mở đầu kỷ nguyên độc lập. Đinh Bộ Lĩnh thống nhất đất nước, đặt quốc hiệu Đại Cồ Việt. Năm 981, Lê Hoàn đánh bại quân Tống xâm lược. Nhà Lý dời đô về Thăng Long năm 1010, xây dựng một quốc gia thịnh trị với chùa chiền, văn miếu và khoa cử.</p>
+<p>Đỉnh cao quân sự của thời kỳ này là nhà Trần với <b>ba lần đánh bại đế quốc Mông Cổ</b> (1258, 1285, 1288) — đội quân từng chinh phục gần như toàn bộ châu Á và một phần châu Âu. Bí quyết của nhà Trần là kế sách "vườn không nhà trống": rút lui, cất giấu lương thực, để quân địch đói khát giữa đất lạ rồi phản công khi chúng suy yếu. Trận Bạch Đằng năm 1288 với bãi cọc ngầm là đỉnh cao của nghệ thuật quân sự Việt Nam thời trung đại.</p>
+<p>Cũng trong thời kỳ này, người Việt mở rộng lãnh thổ về phía nam qua hôn nhân, ngoại giao và chiến tranh với Champa, dần hình thành dải đất hình chữ S ngày nay.</p></div>
+<div class="exp-item"><h3>⚔️ 4. Lam Sơn, Quang Trung và những trang sử chói lọi</h3>
+<p>Đầu thế kỷ 15, nhà Minh xâm lược và đô hộ Việt Nam hai mươi năm. <b>Lê Lợi</b> dựng cờ khởi nghĩa ở Lam Sơn (Thanh Hóa), từ một đội quân nhỏ trong rừng núi, sau mười năm kháng chiến đã đánh bại quân Minh, lập nên nhà Lê — triều đại trị vì lâu dài với bộ luật Hồng Đức tiến bộ bậc nhất khu vực thời bấy giờ.</p>
+<p>Cuối thế kỷ 18, đất nước chia cắt và suy yếu, quân Thanh kéo sang xâm lược. <b>Nguyễn Huệ — Quang Trung</b> hành quân thần tốc từ Phú Xuân ra Bắc trong dịp Tết Kỷ Dậu 1789, đánh tan hai mươi vạn quân Thanh trong năm ngày, với trận Ngọc Hồi – Đống Đa nổi tiếng. Đây được xem là một trong những chiến dịch hành quân nhanh và táo bạo nhất lịch sử quân sự thế giới thời đó.</p></div>
+<div class="exp-item"><h3>🇻🇳 5. Thời hiện đại: từ Điện Biên Phủ đến thống nhất</h3>
+<p>Thế kỷ 19, Việt Nam rơi vào tay thực dân Pháp. Hàng loạt phong trào yêu nước nổ ra, từ Cần Vương, Đông Du đến các cuộc khởi nghĩa nông dân. Năm 1945, Cách mạng tháng Tám thành công, nước Việt Nam Dân chủ Cộng hòa ra đời. Chín năm kháng chiến chống Pháp kết thúc bằng chiến thắng <b>Điện Biên Phủ năm 1954</b>, buộc Pháp rút khỏi Đông Dương.</p>
+<p>Đất nước tạm thời chia cắt hai miền, và cuộc kháng chiến chống Mỹ kéo dài thêm hai mươi năm nữa, kết thúc ngày <b>30-4-1975</b> với sự thống nhất đất nước. Sau những năm khó khăn, công cuộc Đổi Mới từ năm 1986 đưa Việt Nam thành một trong những nền kinh tế tăng trưởng nhanh nhất châu Á.</p>
+<p>Nhìn lại cả chặng đường, sức mạnh của Việt Nam không nằm ở số quân hay vũ khí, mà ở ba điều: <b>làng xã gắn kết, ý chí độc lập không lay chuyển, và khả năng học hỏi để thích ứng</b>. Đó là bài học mà mỗi thế hệ người Việt đều mang theo, từ bãi cọc Bạch Đằng đến ngày hôm nay.</p></div>
+` };
+
+EXPLORE.weapons = { title: "🛡️ Vũ Khí Qua Các Thời Đại", html: `
+<div class="exp-note">🛡️ Lịch sử vũ khí là lịch sử của trí tuệ con người — và cũng là câu chuyện buồn về việc mỗi phát minh mới lại khiến chiến tranh tàn khốc hơn. Từ hòn đá mài nhọn đến máy bay không người lái, mỗi thời đại có một loại vũ khí làm thay đổi cách đánh trận, cách xây thành và cả số phận của các đế quốc.</div>
+<div class="exp-item"><h3>🪨 1. Thời đá và đồng: vũ khí đầu tiên</h3>
+<p>Con người nguyên thủy dùng đá mài thành rìu, giáo gỗ bịt đầu đá, và quan trọng nhất là <b>cung tên</b> — phát minh cho phép đánh trúng mục tiêu từ xa, thay đổi hoàn toàn cách săn bắn và chiến đấu. Khi biết luyện đồng cách đây khoảng năm nghìn năm, con người đúc được kiếm, giáo và áo giáp bền hơn hẳn đá.</p>
+<p>Thời kỳ đồ đồng cũng chứng kiến <b>xe ngựa chiến</b> (chariot) — cỗ máy chiến tranh đầu tiên, giúp các đế quốc như Ai Cập, Hittite và Trung Quốc thời Thương – Chu thống trị chiến trường. Ai có nhiều xe ngựa và ngựa tốt, người đó thắng.</p></div>
+<div class="exp-item"><h3>⚔️ 2. Thời sắt: kiếm thép và đội hình bộ binh</h3>
+<p>Sắt rẻ và cứng hơn đồng, giúp vũ khí tốt đến tay số đông binh sĩ chứ không chỉ quý tộc. Người Hy Lạp với đội hình <b>phalanx</b> — hàng nghìn lính bộ binh đứng sát nhau, khiên chồng khiên, giáo dài chĩa ra như một con nhím khổng lồ — đã đánh bại nhiều đội quân đông hơn. Người La Mã cải tiến thành các quân đoàn linh hoạt, kết hợp kiếm ngắn gladius, lao pilum và kỷ luật thép.</p>
+<p>Ở phương Đông, Trung Quốc phát minh <b>nỏ</b> — vũ khí bắn tên bằng cơ cấu cò, mạnh và dễ dùng hơn cung, đến mức các nước láng giềng phải tìm mọi cách học theo. Việt Nam thời An Dương Vương cũng nổi tiếng với nỏ liên châu ở thành Cổ Loa. Cùng thời, kỹ thuật rèn thép của Nhật Bản sau này tạo ra thanh katana sắc bén huyền thoại, còn thép Damascus của Trung Đông nổi tiếng khắp thế giới.</p></div>
+<div class="exp-item"><h3>🏹 3. Cung tên, kỵ binh và máy công thành</h3>
+<p>Thời trung đại, <b>cung dài</b> của người Anh (longbow) bắn xa và xuyên giáp, giúp bộ binh Anh đánh bại kỵ sĩ Pháp bọc thép trong nhiều trận của Chiến tranh Trăm Năm. Nhưng đáng sợ nhất là <b>cung phức hợp</b> của người Mông Cổ: nhỏ gọn, bắn được ngay trên lưng ngựa đang phi, kết hợp với chiến thuật giả thua dụ địch — bộ đôi đã chinh phục nửa thế giới.</p>
+<p>Để phá thành, con người chế ra máy bắn đá (catapult, trebuchet) ném đá tảng qua tường thành, tháp công thành cao bằng mặt thành và các hầm đào dưới chân tường. Ngược lại, kỹ thuật xây thành cũng phát triển: tường dày, hào sâu, tháp canh — cuộc đua giữa "giáo" và "khiên" không bao giờ kết thúc.</p></div>
+<div class="exp-item"><h3>💥 4. Thuốc súng: phát minh làm sụp đổ lâu đài</h3>
+<p>Thuốc súng do người Trung Quốc phát minh vào khoảng thế kỷ 9, ban đầu dùng làm pháo hoa và thuốc chữa bệnh, rồi được chế thành bom, pháo và súng hỏa mai. Qua con đường Mông Cổ và thương nhân, thuốc súng đến châu Âu và thay đổi mọi thứ: <b>pháo lớn bắn vỡ tường thành</b> khiến lâu đài trung đại trở nên vô dụng, như trận Constantinople năm 1453 đã chứng minh.</p>
+<p>Súng cầm tay dần hoàn thiện: từ hỏa mai nạp đạn chậm chạp đến súng trường nạp đạn sau, rồi súng liên thanh Maxim cuối thế kỷ 19 có thể bắn hàng trăm viên đạn mỗi phút. Chiến tranh từ chỗ giáp lá cà chuyển thành cuộc đấu của hỏa lực và chiến hào.</p></div>
+<div class="exp-item"><h3>🚀 5. Thời hiện đại: xe tăng, máy bay và tên lửa</h3>
+<p>Thế kỷ 20 chứng kiến tốc độ phát triển vũ khí chóng mặt. <b>Xe tăng</b> ra đời trong Thế chiến thứ nhất để phá vỡ bế tắc chiến hào. <b>Máy bay</b> từ phương tiện trinh sát thành vũ khí ném bom và tiêm kích quyết định. <b>Tàu ngầm</b> và <b>tàu sân bay</b> thay đổi chiến tranh trên biển. Cuối Thế chiến thứ hai, <b>bom nguyên tử</b> xuất hiện — vũ khí hủy diệt khủng khiếp đến mức các cường quốc phải tìm cách kiềm chế lẫn nhau bằng ngoại giao thay vì đánh trực tiếp.</p>
+<p>Ngày nay, tên lửa dẫn đường chính xác, vệ tinh trinh sát và máy bay không người lái (drone) đang viết tiếp chương mới. Nhưng bài học xuyên suốt lịch sử vẫn nguyên vẹn: <b>vũ khí mới chỉ mạnh trong một thời gian, rồi đối phương sẽ tìm ra cách chống lại</b> — điều quyết định cuối cùng vẫn là con người, mưu lược và ý chí, như bao trận đánh trong lịch sử đã chứng minh.</p></div>
+` };
+
+EXPLORE.civs = { title: "🏺 Các Nền Văn Minh Cổ Đại Vĩ Đại", html: `
+<div class="exp-note">🏺 Cách đây khoảng năm nghìn năm, ở vài vùng đất màu mỡ ven các con sông lớn, con người lần đầu tiên xây dựng thành phố, phát minh chữ viết, luật pháp và nhà nước. Những nền văn minh cổ đại ấy là nền móng của thế giới hôm nay: chữ viết bạn đang đọc, lịch bạn đang xem, luật lệ bạn đang sống theo đều bắt nguồn từ họ.</div>
+<div class="exp-item"><h3>🏞️ 1. Lưỡng Hà: nơi chữ viết ra đời</h3>
+<p>Giữa hai con sông Tigris và Euphrates (Iraq ngày nay), người Sumer xây dựng những thành phố đầu tiên của nhân loại như Uruk và Ur. Họ phát minh <b>chữ hình nêm</b> — khắc ký hiệu lên đất sét ướt bằng que vót nhọn — để ghi chép lúa gạo, thuế má và buôn bán. Đó là hệ thống chữ viết đầu tiên được biết đến, khoảng năm 3400 TCN.</p>
+<p>Vùng đất này cũng cho ra <b>bộ luật Hammurabi</b> của Babylon — một trong những bộ luật thành văn sớm nhất, khắc trên cột đá với nguyên tắc "mắt đền mắt" nổi tiếng — cùng cách chia giờ thành 60 phút, vòng tròn thành 360 độ mà chúng ta vẫn dùng đến nay. Vườn treo Babylon, một trong bảy kỳ quan cổ đại, cũng được cho là ở nơi đây.</p></div>
+<div class="exp-item"><h3>🐪 2. Ai Cập cổ đại: ba nghìn năm huy hoàng bên sông Nile</h3>
+<p>Mỗi năm, sông Nile dâng lũ mang theo phù sa màu mỡ, nuôi sống một nền văn minh kéo dài hơn ba nghìn năm — dài hơn bất kỳ đế quốc nào sau này. Người Ai Cập xây <b>kim tự tháp</b> làm lăng mộ cho các pharaoh, phát minh chữ tượng hình, lịch 365 ngày, kỹ thuật ướp xác và những kiến thức y học, toán học đáng kinh ngạc.</p>
+<p>Điều kỳ lạ là văn minh Ai Cập gần như không thay đổi trong hàng nghìn năm: cùng một ngôn ngữ, cùng một tôn giáo, cùng một cách sống bên dòng sông. Khi nhà khảo cổ Champollion giải mã được chữ tượng hình nhờ phiến đá Rosetta vào năm 1822, cả một thế giới tưởng đã mất bỗng sống lại trước mắt nhân loại.</p></div>
+<div class="exp-item"><h3>🪷 3. Ấn Độ và Trung Hoa: hai nền văn minh sông lớn châu Á</h3>
+<p>Bên sông Ấn, các thành phố Mohenjo-daro và Harappa cách đây khoảng bốn nghìn năm đã có đường phố thẳng, hệ thống thoát nước và nhà tắm công cộng — quy hoạch đô thị tiên tiến đến mức nhiều thành phố hiện đại còn phải học. Văn minh Ấn Độ sau đó cho ra đời Ấn Độ giáo, Phật giáo, hệ thống số thập phân với số 0, và những trường đại học cổ như Nalanda.</p>
+<p>Bên sông Hoàng Hà, văn minh Trung Hoa hình thành và liên tục phát triển đến ngày nay — nền văn minh liên tục lâu đời nhất thế giới. Người Trung Hoa phát minh giấy, in ấn, la bàn, thuốc súng; xây Vạn Lý Trường Thành; và sáng tạo hệ thống khoa cử chọn quan lại bằng thi cử, một ý tưởng tiến bộ vượt thời đại hàng nghìn năm.</p></div>
+<div class="exp-item"><h3>🏛️ 4. Hy Lạp và La Mã: nền móng của phương Tây</h3>
+<p>Người Hy Lạp cổ đại, sống trong các thành bang nhỏ ven biển Aegea, đã đặt nền móng cho <b>dân chủ, triết học, lịch sử học, kịch nghệ và Thế vận hội Olympic</b>. Athens là quê hương của Socrates, Plato, Aristotle — những bộ óc định hình tư duy phương Tây suốt hai nghìn năm sau.</p>
+<p>Người La Mã học hỏi Hy Lạp rồi vượt xa về tổ chức: luật pháp La Mã, đường sá, cầu cống, hệ thống cấp nước và quân đội kỷ luật đã giữ một đế quốc khổng lồ quanh Địa Trung Hải trong nhiều thế kỷ. Nhiều ngôn ngữ châu Âu ngày nay — Ý, Pháp, Tây Ban Nha, Bồ Đào Nha — đều là "con cháu" của tiếng Latinh.</p></div>
+<div class="exp-item"><h3>🌽 5. Châu Mỹ cổ đại: Maya, Aztec và Inca</h3>
+<p>Ở phía bên kia đại dương, hoàn toàn tách biệt với thế giới cũ, các nền văn minh châu Mỹ cũng đạt tới trình độ cao. Người <b>Maya</b> xây kim tự tháp bậc thang trong rừng rậm, phát triển chữ viết tượng hình và lịch thiên văn chính xác đáng kinh ngạc. Người <b>Aztec</b> xây thủ đô Tenochtitlan trên mặt hồ — một trong những thành phố lớn nhất thế giới thời đó. Người <b>Inca</b> cai quản đế quốc rộng lớn trên dãy Andes bằng hệ thống đường đá hàng chục nghìn ki-lô-mét và những cây cầu treo bằng dây thừng, dù không có bánh xe hay chữ viết.</p>
+<p>Những nền văn minh này sụp đổ nhanh chóng khi người châu Âu đến vào thế kỷ 16, mang theo vũ khí, ngựa và đặc biệt là bệnh tật mà người bản địa chưa từng gặp. Câu chuyện của họ là lời nhắc rằng một nền văn minh dù rực rỡ đến đâu cũng có thể biến mất, và việc gìn giữ di sản là trách nhiệm của hậu thế.</p></div>
+` };
+
+EXPLORE.wonders = { title: "🗿 Những Kỳ Quan Của Nhân Loại", html: `
+<div class="exp-note">🗿 Hơn hai nghìn năm trước, các tác giả Hy Lạp đã lập danh sách <b>bảy kỳ quan của thế giới cổ đại</b> — những công trình khiến người đương thời phải trầm trồ. Ngày nay chỉ một kỳ quan còn đứng vững, nhưng con người vẫn tiếp tục xây dựng những công trình vĩ đại khác. Bài này kể câu chuyện của cả kỳ quan đã mất lẫn kỳ quan còn tồn tại.</div>
+<div class="exp-item"><h3>🔺 1. Đại kim tự tháp Giza — kỳ quan duy nhất còn lại</h3>
+<p>Được xây khoảng năm 2560 TCN làm lăng mộ cho pharaoh Khufu, Đại kim tự tháp Giza cao khoảng 147 mét — là công trình nhân tạo cao nhất thế giới trong hơn 3.800 năm, cho đến khi tháp nhà thờ Lincoln ở Anh vượt qua vào thời trung đại. Hàng triệu khối đá, mỗi khối nặng trung bình hơn hai tấn, được cắt, vận chuyển và xếp chồng với độ chính xác khiến các kỹ sư hiện đại vẫn kinh ngạc.</p>
+<p>Điều đáng nói là khi danh sách bảy kỳ quan được lập, kim tự tháp đã khoảng hai nghìn năm tuổi — tức là nó đã là "cổ vật" ngay cả với người cổ đại. Ngày nay nó vẫn đứng đó bên sông Nile, là nhân chứng cuối cùng của danh sách huyền thoại.</p></div>
+<div class="exp-item"><h3>🌿 2. Sáu kỳ quan đã mất</h3>
+<ul>
+<li><b>Vườn treo Babylon:</b> được cho là do vua Nebuchadnezzar II xây cho hoàng hậu nhớ quê hương núi rừng — những bậc thang phủ cây xanh giữa lòng thành phố sa mạc, tưới bằng hệ thống bơm nước sông Euphrates. Các nhà khảo cổ vẫn chưa tìm thấy dấu vết chắc chắn của nó.</li>
+<li><b>Tượng thần Zeus ở Olympia:</b> bức tượng khổng lồ bằng ngà voi và vàng, cao khoảng 12 mét, do nhà điêu khắc Phidias thực hiện. Nó bị phá hủy vào thời cổ đại muộn, có thể do hỏa hoạn.</li>
+<li><b>Đền Artemis ở Ephesus:</b> ngôi đền đá cẩm thạch tráng lệ được xây đi xây lại nhiều lần; lần cuối bị người Goth phá hủy năm 268.</li>
+<li><b>Lăng mộ Halicarnassus:</b> lăng của vua Mausolus, đẹp đến mức từ "mausoleum" (lăng mộ) trong nhiều ngôn ngữ bắt nguồn từ tên ông.</li>
+<li><b>Tượng thần Mặt Trời ở Rhodes:</b> tượng đồng cao hơn 30 mét đứng bên cảng, sụp đổ vì động đất chỉ sau vài chục năm, nhưng xác tượng nằm đó gần một nghìn năm để du khách chiêm ngưỡng.</li>
+<li><b>Hải đăng Alexandria:</b> ngọn hải đăng cao hơn 100 mét trên đảo Pharos, dẫn đường cho tàu thuyền vào cảng Ai Cập suốt hơn một nghìn năm trước khi động đất phá hủy.</li>
+</ul>
+<p>Sáu kỳ quan mất đi vì động đất, hỏa hoạn và chiến tranh — một lời nhắc rằng không công trình nào của con người là vĩnh cửu, trừ khi hậu thế chung tay gìn giữ.</p></div>
+<div class="exp-item"><h3>🧱 3. Những kỳ quan còn đứng vững ở phương Đông</h3>
+<p><b>Vạn Lý Trường Thành</b> của Trung Quốc không phải một bức tường duy nhất mà là hệ thống tường lũy, tháp canh và pháo đài kéo dài hàng nghìn ki-lô-mét qua núi đồi, được xây và nối tiếp qua nhiều triều đại để ngăn kỵ binh phương bắc. <b>Angkor Wat</b> ở Campuchia là quần thể đền đài tôn giáo lớn nhất thế giới, xây vào thế kỷ 12, với những tháp đá vươn lên như nụ sen giữa rừng già.</p>
+<p><b>Taj Mahal</b> ở Ấn Độ, xây vào thế kỷ 17 bằng đá cẩm thạch trắng, là lăng mộ hoàng đế Shah Jahan dựng cho người vợ yêu quý — được xem là biểu tượng tình yêu và đỉnh cao kiến trúc Mughal. Ở Việt Nam, <b>Hoàng thành Thăng Long, cố đô Huế, phố cổ Hội An và thánh địa Mỹ Sơn</b> là những di sản được UNESCO công nhận, minh chứng cho chiều sâu văn hóa của dân tộc.</p></div>
+<div class="exp-item"><h3>🏙️ 4. Kỳ quan của thời hiện đại</h3>
+<p>Con người hiện đại cũng xây những công trình khiến tổ tiên phải ngỡ ngàng: <b>kênh đào Panama</b> nối hai đại dương bằng hệ thống âu thuyền nâng tàu lên núi; <b>đường hầm qua eo biển Manche</b> nối Anh với Pháp dưới đáy biển; <b>tòa nhà Burj Khalifa</b> ở Dubai cao 828 mét, gần gấp sáu lần kim tự tháp Giza; và <b>Trạm Vũ trụ Quốc tế</b> — công trình nhân tạo bay quanh Trái Đất, nơi con người sống và làm việc liên tục từ năm 2000.</p>
+<p>Nhưng kỳ quan lớn nhất có lẽ không phải tòa nhà nào, mà là chính khả năng hợp tác của con người: hàng nghìn công nhân Ai Cập cùng kéo đá, hàng vạn người thợ Trung Hoa cùng đắp thành, và các kỹ sư từ nhiều quốc gia cùng xây trạm vũ trụ. Mọi kỳ quan đều bắt đầu từ một ý tưởng và rất nhiều bàn tay.</p></div>
+` };
+
+EXPLORE.silkroad = { title: "🐫 Con Đường Tơ Lụa", html: `
+<div class="exp-note">🐫 Trước khi có máy bay và Internet, thế giới đã từng được nối liền bởi một mạng lưới đường bộ và đường biển khổng lồ mang tên <b>Con đường Tơ lụa</b>. Trong hơn một nghìn năm, tơ lụa, gia vị, vàng bạc, tôn giáo, kiến thức và cả bệnh tật đã di chuyển qua sa mạc, núi cao và biển cả, nối Trung Hoa với châu Âu xa xôi.</div>
+<div class="exp-item"><h3>🧭 1. Trương Khiên mở đường</h3>
+<p>Khoảng năm 138 TCN, vua Hán Vũ Đế cử sứ giả <b>Trương Khiên</b> đi về phía tây tìm đồng minh chống người Hung Nô. Chuyến đi kéo dài mười ba năm, Trương Khiên bị bắt giữ nhiều năm nhưng cuối cùng trở về với những thông tin quý giá về các vùng đất Trung Á: những con ngựa tốt ở Ferghana, nho, cỏ linh lăng và các vương quốc giàu có chưa ai ở Trung Hoa biết tới.</p>
+<p>Từ đó, các đoàn lạc đà bắt đầu nối đuôi nhau từ Trường An (Tây An ngày nay) băng qua hành lang Hà Tây, sa mạc Taklamakan, vượt dãy Pamir hiểm trở để tới Ba Tư, rồi xa hơn là đế quốc La Mã. Người La Mã mê tơ lụa Trung Hoa đến mức trả bằng vàng, dù họ gần như không biết tơ lụa được làm ra thế nào và tưởng nó mọc trên cây.</p></div>
+<div class="exp-item"><h3>🎒 2. Hàng hóa và ý tưởng cùng lên đường</h3>
+<p>Tơ lụa chỉ là mặt hàng nổi tiếng nhất. Từ phương Đông sang phương Tây còn có <b>gia vị</b> (hồ tiêu, quế, đinh hương) quý như vàng, <b>đồ sứ</b>, <b>giấy</b> và sau này là <b>thuốc súng</b>. Từ phương Tây sang phương Đông có thủy tinh, len, vàng bạc và những con ngựa chiến.</p>
+<p>Nhưng thứ di chuyển quan trọng hơn hàng hóa là <b>ý tưởng</b>. Phật giáo từ Ấn Độ theo con đường này vào Trung Hoa rồi lan sang Việt Nam, Triều Tiên, Nhật Bản. Kỹ thuật làm giấy từ Trung Hoa truyền sang thế giới Ả Rập rồi châu Âu. Toán học, thiên văn học, y học của nhiều nền văn minh gặp gỡ và bổ sung cho nhau ở các thành phố ốc đảo như Samarkand, Bukhara, Đôn Hoàng.</p>
+<p>Ít người biết rằng ít có thương nhân nào đi hết cả con đường. Hàng hóa được mua đi bán lại qua tay nhiều người ở từng chặng, mỗi lần giá lại tăng lên — đó là lý do tơ lụa đến La Mã đắt gấp nhiều lần giá gốc.</p></div>
+<div class="exp-item"><h3>🏜️ 3. Những chặng đường hiểm nguy</h3>
+<p>Con đường Tơ lụa không phải một con đường duy nhất mà là mạng lưới nhiều nhánh: nhánh bắc và nhánh nam vòng qua sa mạc Taklamakan — nơi được gọi là "sa mạc tử thần" vì bão cát và thiếu nước; nhánh qua thảo nguyên phía bắc cho kỵ binh; và <b>Con đường Tơ lụa trên biển</b> đi qua Đông Nam Á, Ấn Độ, Ả Rập đến châu Phi. Việt Nam với các cảng như Óc Eo, Hội An từng là trạm dừng quan trọng của tuyến biển này.</p>
+<p>Thương nhân phải đối mặt với bão cát, cướp đường, núi tuyết và bệnh tật. Các ốc đảo và trạm dịch do nhà nước dựng lên là nơi nghỉ ngơi, đổi lạc đà và nghe ngóng tin tức. Hang Mạc Cao ở Đôn Hoàng với hàng nghìn bức bích họa Phật giáo là bằng chứng sống động về sự giao thoa văn hóa dọc con đường.</p></div>
+<div class="exp-item"><h3>🌅 4. Thịnh vượng, suy tàn và di sản</h3>
+<p>Con đường Tơ lụa đạt đỉnh cao dưới thời nhà Đường và đặc biệt là thời đế quốc Mông Cổ thế kỷ 13–14, khi một hệ thống trạm dịch an toàn trải khắp châu Á giúp Marco Polo đi từ Venice tới Trung Hoa và trở về sau hơn hai mươi năm. Câu chuyện của ông khiến người châu Âu mê mẩn phương Đông giàu có.</p>
+<p>Sau đó, đế quốc Mông Cổ tan rã, các vùng đất dọc đường rơi vào chiến tranh, và quan trọng nhất là người châu Âu tìm được <b>đường biển</b> tới Ấn Độ và Đông Nam Á vào cuối thế kỷ 15. Tàu biển chở được nhiều hàng hơn, rẻ hơn và nhanh hơn lạc đà, nên Con đường Tơ lụa đất liền dần chìm vào quên lãng.</p>
+<p>Ngày nay, tên gọi Con đường Tơ lụa vẫn sống trong sách lịch sử, bảo tàng và cả các tuyến đường sắt, đường biển hiện đại nối châu Á với châu Âu. Bài học lớn nhất của nó vẫn còn nguyên giá trị: <b>khi các nền văn minh giao thương và học hỏi lẫn nhau, tất cả đều giàu lên</b> — về của cải lẫn tri thức.</p></div>
+` };
+
+EXPLORE.inventions = { title: "💡 Phát Minh Đổi Thay Thế Giới", html: `
+<div class="exp-note">💡 Một số phát minh không chỉ làm cuộc sống tiện hơn mà còn <b>thay đổi hoàn toàn cách con người sống, nghĩ và tổ chức xã hội</b>. Bài này điểm qua những phát minh vĩ đại nhất — từ bánh xe đến Internet — và câu chuyện thú vị đằng sau chúng, trong đó có không ít phát minh bắt nguồn từ châu Á.</div>
+<div class="exp-item"><h3>🎡 1. Bánh xe, chữ viết và tiền tệ</h3>
+<p><b>Bánh xe</b> xuất hiện khoảng năm 3500 TCN ở Lưỡng Hà, ban đầu dùng làm bàn xoay gốm rồi mới gắn vào xe. Nó cách mạng hóa vận chuyển và chiến tranh trong hàng nghìn năm. Gần như cùng thời, <b>chữ viết</b> ra đời giúp con người lưu giữ kiến thức vượt qua trí nhớ của một đời người — từ đó mới có luật pháp, lịch sử và khoa học tích lũy qua nhiều thế hệ.</p>
+<p><b>Tiền tệ</b> — đầu tiên là tiền kim loại ở Lydia (Thổ Nhĩ Kỳ ngày nay) khoảng thế kỷ 7 TCN — giải phóng thương mại khỏi việc đổi hàng lấy hàng. Người Trung Hoa sau đó phát minh <b>tiền giấy</b>, ý tưởng táo bạo mà nhiều thế kỷ sau châu Âu mới học theo.</p></div>
+<div class="exp-item"><h3>📜 2. Bốn phát minh lớn của Trung Hoa</h3>
+<p>Người Trung Hoa tự hào về bốn phát minh làm thay đổi thế giới. <b>Giấy</b> do Thái Luân cải tiến vào năm 105, rẻ và nhẹ hơn thẻ tre, da thú, giúp sách vở phổ biến. <b>Kỹ thuật in</b> — từ in khắc gỗ đến chữ rời của Tất Thăng — giúp tri thức lan truyền nhanh chưa từng có, và khi đến châu Âu, máy in của Gutenberg thế kỷ 15 đã châm ngòi cho thời kỳ Phục hưng và cách mạng khoa học.</p>
+<p><b>La bàn</b> ban đầu dùng để xem phong thủy, sau thành công cụ hàng hải giúp tàu thuyền đi xa bờ mà không lạc hướng. <b>Thuốc súng</b> thay đổi chiến tranh và cả công trình xây dựng, khai mỏ. Cả bốn phát minh đều theo Con đường Tơ lụa và đường biển lan ra thế giới, chứng tỏ tri thức không thuộc về riêng một dân tộc nào.</p></div>
+<div class="exp-item"><h3>🔭 3. Kính viễn vọng, máy hơi nước và điện</h3>
+<p>Đầu thế kỷ 17, <b>kính viễn vọng</b> của Galileo cho con người thấy mặt trăng có núi, sao Mộc có vệ tinh — vũ trụ bỗng rộng lớn hơn mọi tưởng tượng. Cùng thời, kính hiển vi mở ra thế giới vi sinh vật. Khoa học hiện đại ra đời từ những công cụ giúp mắt người nhìn xa hơn và sâu hơn.</p>
+<p><b>Máy hơi nước</b> của James Watt cuối thế kỷ 18 khởi động Cách mạng công nghiệp: nhà máy, tàu hỏa, tàu thủy chạy bằng than đá thay sức người và sức ngựa. Một thế kỷ sau, <b>điện</b> — với bóng đèn của Edison, máy phát điện và lưới điện của Tesla, Westinghouse — thắp sáng thành phố, chạy động cơ và mở đường cho mọi thiết bị hiện đại. Ít phát minh nào len lỏi vào từng ngóc ngách đời sống như điện.</p></div>
+<div class="exp-item"><h3>✈️ 4. Máy bay, máy tính và Internet</h3>
+<p>Năm 1903, anh em nhà Wright bay được 12 giây trên chiếc máy bay đầu tiên; chỉ 66 năm sau, con người đã đặt chân lên Mặt Trăng. <b>Máy tính</b> ra đời trong Thế chiến thứ hai để giải mã và tính toán, rồi thu nhỏ dần từ căn phòng khổng lồ thành chiếc điện thoại trong túi áo. <b>Internet</b>, khởi đầu là mạng quân sự ARPANET năm 1969, kết hợp với web của Tim Berners-Lee năm 1989 đã nối cả nhân loại thành một mạng lưới thông tin duy nhất.</p>
+<p>Điểm chung của các phát minh vĩ đại là chúng hiếm khi do một người đơn độc tạo ra: đằng sau mỗi cái tên nổi tiếng là hàng trăm nhà khoa học, kỹ sư và thợ thủ công vô danh. Và mỗi phát minh đều có hai mặt — thuốc súng vừa làm pháo hoa vừa làm đại bác, Internet vừa lan truyền tri thức vừa lan truyền tin giả. Công nghệ mạnh đến đâu, cách con người dùng nó mới là điều quyết định.</p></div>
+` };
+
+EXPLORE.ocean = { title: "⛵ Đại Dương & Hải Trình Vĩ Đại", html: `
+<div class="exp-note">⛵ Đại dương bao phủ hơn 70% bề mặt Trái Đất, nhưng trong phần lớn lịch sử, con người chỉ dám đi men theo bờ biển. Câu chuyện chinh phục đại dương là câu chuyện của những người dám rời xa đất liền, tin vào sao trời, gió mùa và chính chiếc thuyền của mình để tìm những vùng đất chưa ai biết.</div>
+<div class="exp-item"><h3>🌺 1. Người Polynesia: những nhà hàng hải vĩ đại nhất</h3>
+<p>Ít ai biết rằng những nhà hàng hải xuất sắc nhất lịch sử không phải người châu Âu mà là <b>người Polynesia</b> ở Thái Bình Dương. Cách đây hàng nghìn năm, họ đã dùng thuyền hai thân, đọc hướng sóng, mây, chim biển và sao trời để tìm đường giữa đại dương mênh mông, định cư trên một vùng biển rộng hơn cả châu Âu — từ Hawaii ở phía bắc đến New Zealand ở phía nam, đảo Phục Sinh ở phía đông.</p>
+<p>Họ mang theo khoai, dừa, lợn, gà trên thuyền và biến những đảo hoang thành quê hương. Kỹ thuật định hướng không cần la bàn của họ chính xác đến mức các nhà khoa học hiện đại vẫn phải học hỏi để hiểu con người xưa đã làm được điều tưởng như không thể.</p></div>
+<div class="exp-item"><h3>🛡️ 2. Viking và Trịnh Hòa: hai đầu thế giới cùng ra khơi</h3>
+<p>Ở phía bắc châu Âu, <b>người Viking</b> với thuyền dài mũi cong đã đi khắp Bắc Đại Tây Dương, lập thuộc địa ở Iceland, Greenland và đặt chân lên Bắc Mỹ khoảng năm 1000 — gần năm trăm năm trước Columbus. Họ là thương nhân, nhà thám hiểm và cả cướp biển đáng sợ của thời trung đại.</p>
+<p>Ở phía đông, đầu thế kỷ 15, nhà Minh cử đô đốc <b>Trịnh Hòa</b> dẫn những hạm đội khổng lồ — tàu báu dài hàng chục mét, chở hàng nghìn người — thực hiện bảy chuyến hải trình tới Đông Nam Á, Ấn Độ, Ả Rập và bờ biển Đông Phi. Đó là những hạm đội lớn nhất thế giới thời bấy giờ. Tiếc rằng sau đó triều đình Trung Hoa quay lưng với biển, và cơ hội trở thành cường quốc hàng hải sớm đã trôi qua.</p></div>
+<div class="exp-item"><h3>🧭 3. Kỷ nguyên khám phá của châu Âu</h3>
+<p>Cuối thế kỷ 15, người Bồ Đào Nha và Tây Ban Nha chạy đua tìm đường biển tới châu Á. Năm 1492, <b>Columbus</b> đến châu Mỹ — vùng đất người châu Âu chưa biết, dù ông tin mình đã tới Ấn Độ. Năm 1498, <b>Vasco da Gama</b> vòng qua mũi Hảo Vọng tới Ấn Độ, mở tuyến đường biển trực tiếp châu Âu – châu Á. Năm 1519–1522, đoàn tàu của <b>Magellan</b> (dù ông tử trận giữa đường) hoàn thành chuyến đi vòng quanh thế giới đầu tiên, chứng minh Trái Đất tròn và các đại dương nối liền nhau.</p>
+<p>Kỷ nguyên này làm thay đổi thế giới sâu sắc: hàng hóa, cây trồng, động vật di chuyển giữa các châu lục — khoai tây, ngô, cà chua sang châu Âu; ngựa, lúa mì sang châu Mỹ. Nhưng nó cũng mang theo chiến tranh xâm lược, nô lệ và bệnh tật tàn phá các nền văn minh bản địa. Lịch sử đại dương vì thế vừa hào hùng vừa đau thương.</p></div>
+<div class="exp-item"><h3>🌊 4. Khám phá đáy biển sâu</h3>
+<p>Điều bất ngờ là con người biết về bề mặt Mặt Trăng nhiều hơn đáy đại dương của chính mình. Chỉ đến thế kỷ 20, tàu ngầm và thiết bị lặn sâu mới đưa con người xuống <b>rãnh Mariana</b> — nơi sâu nhất Trái Đất, gần 11 ki-lô-mét dưới mặt biển, sâu hơn chiều cao của đỉnh Everest. Ở đó, trong bóng tối vĩnh cửu và áp suất khủng khiếp, vẫn có sinh vật sinh sống quanh các miệng phun thủy nhiệt.</p>
+<p>Đại dương còn là "lá phổi" và "điều hòa" của hành tinh: nó hấp thụ phần lớn nhiệt và khí CO2, tạo ra hơn một nửa lượng oxy nhờ sinh vật phù du. Bảo vệ đại dương khỏi ô nhiễm nhựa và khai thác quá mức chính là bảo vệ tương lai của con người — bài học mới nhất mà biển cả dạy chúng ta.</p></div>
+` };
+
+EXPLORE.space = { title: "🚀 Chinh Phục Vũ Trụ", html: `
+<div class="exp-note">🚀 Chỉ trong hơn sáu mươi năm, con người đi từ chỗ chưa từng rời khỏi mặt đất đến việc sống thường trực trên trạm vũ trụ và gửi robot tới Sao Hỏa. Hành trình chinh phục vũ trụ là một trong những câu chuyện phi thường nhất của nhân loại — nơi khoa học, lòng dũng cảm và cả sự cạnh tranh giữa các cường quốc cùng đẩy con người lên bầu trời.</div>
+<div class="exp-item"><h3>🧮 1. Những người mơ về bầu trời</h3>
+<p>Cuối thế kỷ 19, nhà khoa học Nga <b>Konstantin Tsiolkovsky</b> — một thầy giáo trường làng bị khiếm thính — đã tính toán ra phương trình tên lửa và đề xuất dùng nhiên liệu lỏng, tên lửa nhiều tầng để bay vào vũ trụ, khi máy bay còn chưa ra đời. Ông được xem là cha đẻ của ngành du hành vũ trụ.</p>
+<p>Những năm 1920–1930, các nhà tiên phong như Robert Goddard ở Mỹ và Hermann Oberth ở Đức chế tạo những tên lửa nhiên liệu lỏng đầu tiên. Công nghệ tên lửa phát triển nhanh trong Thế chiến thứ hai, và sau chiến tranh, cả Mỹ lẫn Liên Xô đều thu nạp các kỹ sư tên lửa của Đức để mở đầu cuộc đua vào không gian.</p></div>
+<div class="exp-item"><h3>🛰️ 2. Sputnik, Gagarin và cuộc đua không gian</h3>
+<p>Ngày 4-10-1957, Liên Xô phóng <b>Sputnik 1</b> — vệ tinh nhân tạo đầu tiên, một quả cầu kim loại phát tiếng "bíp bíp" bay quanh Trái Đất. Cả thế giới chấn động, nước Mỹ lập tức thành lập NASA để bắt kịp. Năm 1961, <b>Yuri Gagarin</b> trở thành người đầu tiên bay vào vũ trụ, nói câu nổi tiếng "Trái Đất thật đẹp" khi nhìn hành tinh xanh từ trên cao.</p>
+<p>Tổng thống Kennedy đáp lại bằng mục tiêu đưa người lên Mặt Trăng trước khi thập kỷ kết thúc. Cuộc đua không gian thúc đẩy khoa học kỹ thuật phát triển thần tốc: máy tính, vật liệu mới, viễn thông vệ tinh — nhiều công nghệ ta dùng hằng ngày bắt nguồn từ thời kỳ này.</p></div>
+<div class="exp-item"><h3>🌕 3. Apollo 11: bước chân trên Mặt Trăng</h3>
+<p>Ngày 20-7-1969, tàu Apollo 11 hạ cánh xuống Mặt Trăng. <b>Neil Armstrong</b> bước xuống bề mặt và nói: "Đây là bước đi nhỏ của một con người, nhưng là bước nhảy vọt khổng lồ của nhân loại." Cùng với Buzz Aldrin, ông đi lại, cắm cờ, lấy mẫu đá trong khi Michael Collins chờ trên quỹ đạo. Hơn sáu trăm triệu người trên Trái Đất theo dõi qua truyền hình.</p>
+<p>Chương trình Apollo đưa tổng cộng mười hai người lên Mặt Trăng trong sáu chuyến hạ cánh. Sau năm 1972, con người không quay lại nữa vì chi phí quá lớn và mục tiêu chính trị đã đạt được — một khoảng lặng kéo dài hơn nửa thế kỷ mà thế hệ hôm nay đang tìm cách phá vỡ.</p></div>
+<div class="exp-item"><h3>🔭 4. Trạm vũ trụ, kính thiên văn và robot thám hiểm</h3>
+<p>Sau thời kỳ đua tranh, các nước chuyển sang hợp tác. <b>Trạm Vũ trụ Quốc tế (ISS)</b>, do Mỹ, Nga, châu Âu, Nhật Bản và Canada cùng xây dựng, có người ở liên tục từ năm 2000 — một phòng thí nghiệm bay quanh Trái Đất 16 vòng mỗi ngày. <b>Kính thiên văn Hubble</b> và người kế nhiệm <b>James Webb</b> chụp những bức ảnh vũ trụ sâu thẳm, giúp con người nhìn ngược thời gian về thuở sơ khai của vũ trụ.</p>
+<p>Robot thám hiểm cũng đi rất xa: tàu Voyager 1 phóng năm 1977 nay đã rời khỏi hệ Mặt Trời, mang theo đĩa vàng ghi âm thanh và hình ảnh Trái Đất. Các xe tự hành của NASA và nhiều nước đang lăn bánh trên Sao Hỏa, tìm dấu vết nước và sự sống cổ xưa.</p></div>
+<div class="exp-item"><h3>🔴 5. Tương lai: trở lại Mặt Trăng và tới Sao Hỏa</h3>
+<p>Hiện nay, chương trình <b>Artemis</b> của Mỹ cùng đối tác quốc tế đặt mục tiêu đưa người trở lại Mặt Trăng, xây trạm và căn cứ ở cực nam Mặt Trăng làm bàn đạp cho chuyến đi Sao Hỏa. Trung Quốc cũng có trạm vũ trụ riêng và kế hoạch đổ bộ Mặt Trăng. Các công ty tư nhân chế tạo tên lửa tái sử dụng, làm chi phí bay vào không gian rẻ đi nhiều lần.</p>
+<p>Sao Hỏa là mục tiêu lớn tiếp theo: một chuyến đi kéo dài nhiều tháng, không thể cứu hộ, đòi hỏi công nghệ sự sống khép kín hoàn toàn. Dù còn nhiều thách thức, hướng đi đã rõ: con người sẽ không mãi ở yên trên một hành tinh. Như Tsiolkovsky từng viết: "Trái Đất là cái nôi của nhân loại, nhưng không ai ở mãi trong nôi."</p></div>
+` };
+
+updateExploreTiles();
 </script>
 
 <script>
 "use strict";
 /* =====================================================================
-   BẢN ĐỒ CHINH PHẠT · NHẮN NHANH ONLINE · TƯỚNG ĐẠI DIỆN · ĐẦU HÀNG
+   NHẮN NHANH ONLINE · TƯỚNG ĐẠI DIỆN · ĐẦU HÀNG
    ===================================================================== */
 
-/* ---------- TƯỚNG ĐẠI DIỆN (ảnh đại diện trên bảng xếp hạng / bản đồ) ---------- */
+/* ---------- TƯỚNG ĐẠI DIỆN (ảnh đại diện trên bảng xếp hạng) ---------- */
 const AVATARS = [
   { id: "alexander",       name: "Alexander Đại đế",  emoji: "👑",    c1: "#ffe082", c2: "#b8860b" },
   { id: "hannibal",        name: "Hannibal Barca",    emoji: "🐘",  c1: "#d7ccc8", c2: "#5d4037" },
@@ -4675,135 +5063,19 @@ function avatarMedalHTML(id, cls){
 
 /* ---------- Khởi tạo dữ liệu mới trong Prog ---------- */
 Prog.avatar = Prog.avatar || "alexander";
-Prog.mapLocal = Prog.mapLocal || {};
+delete Prog.mapLocal; // bản đồ chinh phạt đã bỏ hẳn
 saveProg();
 
-/* ---------- Bọc applyPlayerUI: avatar + thẻ bản đồ ở màn hình chính ---------- */
+/* ---------- Bọc applyPlayerUI: hiện avatar tướng đại diện ---------- */
 const _applyPlayerUIBase = applyPlayerUI;
 applyPlayerUI = function(){
   _applyPlayerUIBase();
   const av = $("player-avatar");
   if (av){ const a = avatarOf(Prog.avatar); av.textContent = a.emoji; av.title = "Tướng đại diện: " + a.name; av.style.background = "radial-gradient(circle at 35% 30%, " + a.c1 + ", " + a.c2 + ")"; }
-  const mcd = $("map-card-desc");
-  if (mcd) mcd.textContent = "Thắng ván để cắm cờ chiếm 12 thành trì và 12 đảo — mình đang giữ " + myCityCount() + "/24 địa điểm";
 };
-/* ---------- BẢN ĐỒ CHINH PHẠT ---------- */
-/* 24 địa điểm: 12 thành trì cũ (chỉ số 0-11, giữ nguyên để không mất cờ
-   đã cắm) + 12 đảo mới (chỉ số 12-23). Khóa lưu vẫn là "c" + chỉ số nên
-   bản đồ cũ trên Firebase / trên máy tự khớp, không bị reset. */
-const CITIES = ["Cổ Loa", "Hoa Lư", "Thăng Long", "Bạch Đằng", "Đồ Bàn", "Phú Xuân", "Gia Định", "Hàm Rồng", "Khe Sanh", "Điện Biên", "Trường Sơn", "Hoàng Sa",
-  "Đảo Rồng", "Đảo Ngọc", "Đảo San Hô", "Đảo Cát Vàng", "Đảo Sóng Thần", "Đảo Hải Tặc", "Đảo Phượng Hoàng", "Đảo Băng", "Đảo Lửa", "Đảo Gió", "Đảo Sương Mù", "Đảo Kho Báu"];
-const CITY_SPLIT = 12; // từ chỉ số này trở đi là đảo
-let mapData = null, mapListenPath = null;
-function currentCities(){ return mapData || Prog.mapLocal || {}; }
-function myCityCount(){
-  if (!Player) return 0;
-  const c = currentCities();
-  return CITIES.reduce((n, name, i) => n + (c["c" + i] && c["c" + i].uid === Player.uid ? 1 : 0), 0);
-}
-function claimCity(){
-  if (!Player) return;
-  const write = () => {
-    const cities = Object.assign({}, currentCities());
-    let idx = CITIES.findIndex((name, i) => !cities["c" + i]);
-    let captured = false;
-    if (idx < 0 && App.mode === "online" && S && S.peerUid){
-      idx = CITIES.findIndex((name, i) => cities["c" + i] && cities["c" + i].uid === S.peerUid);
-      captured = idx >= 0;
-    }
-    if (idx < 0){
-      toast("🗺️ Bản đồ đã kín cờ rồi! Thắng online trước một chủ thành để cướp thành của họ nhé.", 4000);
-      return;
-    }
-    const rec = { uid: Player.uid, name: Player.name, avatar: Prog.avatar || "alexander", at: Date.now() };
-    if (Online.db){
-      Online.db.ref("groups/" + FAMILY_KEY + "/map/cities/c" + idx).set(rec).catch(() => {});
-      if (!mapData) mapData = {};
-      mapData["c" + idx] = rec;
-    } else {
-      Prog.mapLocal["c" + idx] = rec; saveProg();
-    }
-    toast((captured ? "⚔️ CƯỚP THÀNH! " : "🚩 CẮM CỜ CHIẾM THÀNH! ") + "Đại Tướng đã chiếm " + CITIES[idx] + " trên Bản Đồ Chinh Phạt (đang giữ " + myCityCount() + "/" + CITIES.length + " địa điểm).", 4500);
-  };
-  if (Online.init() && Online.db){
-    Online.db.ref("groups/" + FAMILY_KEY + "/map/cities").once("value").then(snap => { mapData = snap.val() || {}; write(); }).catch(() => write());
-  } else write();
-}
-function loadMap(){
-  renderMap();
-  if (!Player || !Online.init()) return;
-  const path = "groups/" + FAMILY_KEY + "/map/cities";
-  if (mapListenPath === path) return;
-  if (mapListenPath){ try{ Online.db.ref(mapListenPath).off(); }catch(e){} }
-  mapListenPath = path;
-  Online.db.ref(path).on("value", snap => {
-    mapData = snap.val() || {};
-    if (document.body.dataset.screen === "scr-map") renderMap();
-  });
-}
-function renderMap(){
-  const grid = $("map-grid"); if (!grid) return;
-  const grid2 = $("map-grid2");
-  const cities = currentCities();
-  const my = $("map-my");
-  if (my) my.innerHTML = Player
-    ? "Đại Tướng <b>" + escHtml(Player.name) + "</b> đang giữ <b>" + myCityCount() + "/" + CITIES.length + "</b> thành trì và đảo của cả gia đình."
-    : "Nhập tên để vào chơi và cắm cờ chiếm thành cùng cả nhà nhé.";
-  grid.innerHTML = "";
-  if (grid2) grid2.innerHTML = "";
-  CITIES.forEach((name, i) => {
-    const o = cities["c" + i];
-    const isIsland = i >= CITY_SPLIT;
-    const tile = document.createElement("div");
-    const mine = !!(o && Player && o.uid === Player.uid);
-    tile.className = "city-tile" + (o ? (mine ? " mine" : "") : " free");
-    tile.innerHTML = o
-      ? '<div class="cic">🚩</div><div class="cnm">' + escHtml(name) + '</div><div class="cown">' + avatarMedalHTML(o.avatar || "alexander", "sm") + "<span>" + escHtml(o.name || "?") + (mine ? " (mình)" : "") + "</span></div>"
-      : '<div class="cic">' + (isIsland ? "🏝️" : "🏳️") + '</div><div class="cnm">' + escHtml(name) + '</div><div class="cown">Chưa ai chiếm — thắng một ván là cắm cờ lên đây!</div>';
-    (isIsland && grid2 ? grid2 : grid).appendChild(tile);
-  });
-  const list = $("map-list"); if (!list) return;
-  const counts = {};
-  Object.keys(cities).forEach(k => {
-    const o = cities[k]; if (!o || !o.uid) return;
-    if (!counts[o.uid]) counts[o.uid] = { name: o.name || "?", avatar: o.avatar || "alexander", n: 0 };
-    counts[o.uid].n++;
-  });
-  const rows = Object.keys(counts).map(uid => Object.assign({ uid: uid }, counts[uid])).sort((a, b) => b.n - a.n);
-  if (!rows.length){
-    list.innerHTML = '<p class="small center">Chưa có thành nào bị chiếm. Thắng ván đầu tiên là cắm cờ ngay!</p>';
-    return;
-  }
-  const medals = ["🥇", "🥈", "🥉"];
-  list.innerHTML = "";
-  rows.forEach((row, i) => {
-    const isMe = !!(Player && row.uid === Player.uid);
-    const div = document.createElement("div");
-    div.className = "rankrow" + (isMe ? " me" : "");
-    div.innerHTML = '<span class="rankpos">' + (medals[i] || (i + 1)) + '</span>'
-      + '<span class="rankava">' + avatarMedalHTML(row.avatar, "sm") + '</span>'
-      + '<span class="rankname">' + escHtml(row.name) + (isMe ? ' <span class="rankyou">(mình)</span>' : "") + '</span>'
-      + '<span class="rankpts">🚩 ' + row.n + "/" + CITIES.length + " địa điểm</span>";
-    list.appendChild(div);
-  });
-}
-
-/* ---------- Sau mỗi ván thắng: cắm cờ chiếm thành trên bản đồ ---------- */
-const _handleCheckAndEndBase = handleCheckAndEnd;
-handleCheckAndEnd = function(){
-  _handleCheckAndEndBase();
-  if (!S || S._fxDone || S.kind === "puzzle" || S.kind === "study") return;
-  if (!S.st || !S.st.over) return;
-  const won = (App.mode === "ai" && playerWonNow())
-    || (App.mode === "online" && S.st.winner === S.mySide);
-  if (!won) return;
-  S._fxDone = true;
-  claimCity();
-};
-
 /* ---------- ĐẦU HÀNG: bấm 🏳️ khi thấy mình sắp thua ----------
    Áp cho cả 3 trò (cờ vua, cờ tướng, cờ caro), đấu máy và online.
-   Bên đầu hàng thua ngay, thành tích và cắm cờ tính theo đúng luồng
+   Bên đầu hàng thua ngay, thành tích tính theo đúng luồng
    thắng/thua bình thường. Online: trạng thái ván được đẩy qua phòng
    nên máy đối thủ cũng kết thúc ván và thấy "đối thủ đã đầu hàng". */
 function resignAvailable(){
@@ -4831,7 +5103,7 @@ function doResign(){
   st.resignedBy = loser;
   S.sel = -1; S.targets = [];
   if (App.mode === "online") onlinePushState();
-  renderGame(); // đồng hồ tự dừng vì st.over; thành tích/cắm cờ tính ở handleCheckAndEnd
+  renderGame(); // đồng hồ tự dừng vì st.over; thành tích tính ở handleCheckAndEnd
   setBear("Đại Tướng đã đầu hàng ván này. Không sao đâu — thua keo này ta bày keo khác, bấm 🔄 Ván mới chơi lại nhé! 🐾");
   toast("🏳️ Đã đầu hàng — ván này tính thua.", 3000);
 }
@@ -4915,9 +5187,6 @@ function updateVersus(){
 }
 const _renderGameFX = renderGame;
 renderGame = function(){ _renderGameFX(); updateVersus(); };
-
-/* ---------- Điều hướng bản đồ ---------- */
-$("map-card").addEventListener("click", loadMap);
 
 /* ---------- Khởi tạo: vẽ lại thanh người chơi ---------- */
 applyPlayerUI();
